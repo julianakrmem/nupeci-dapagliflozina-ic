@@ -110,7 +110,7 @@ export function Populacao({ dados, corte }: { dados: Dados; corte: CorteKey }) {
               </tr>
             ))}
             {suprimidas > 0 && (
-              <tr><td className="sup" colSpan={5}>{suprimidas === 1 ? 'Uma região fica suprimida' : `${suprimidas} regiões ficam suprimidas`} (célula menor que 10). Os pacientes continuam na análise; só não podem ser mostrados aqui. A quebra por UF está na aba Panorama.</td></tr>
+              <tr><td className="sup" colSpan={5}>{suprimidas === 1 ? 'Uma região fica suprimida' : `${suprimidas} regiões ficam suprimidas`} (célula menor que 10). Os pacientes continuam na análise; só não podem ser mostrados aqui. A quebra por UF está na aba Resultados.</td></tr>
             )}
           </tbody>
         </table>
