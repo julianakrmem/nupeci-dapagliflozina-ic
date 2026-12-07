@@ -68,7 +68,13 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
           <ComposedChart data={data} margin={{ top: 10, right: 24, bottom: 4, left: -8 }}>
             <CartesianGrid vertical={false} stroke="var(--grid)" />
             <XAxis dataKey="mes" type="number" domain={[0, 6]} ticks={[0, 1, 2, 3, 4, 5, 6]} tickFormatter={(m) => `${m}m`} stroke="var(--axis)" tickLine={false} />
-            <YAxis domain={zoom === 'zoom' ? [80, 100] : [0, 100]} tickFormatter={(v) => `${v}%`} stroke="var(--axis)" tickLine={false} axisLine={false} width={52} />
+            <YAxis
+              domain={zoom === 'zoom' ? [80, 100] : [0, 100]}
+              ticks={zoom === 'zoom' ? [80, 85, 90, 95, 100] : [0, 25, 50, 75, 100]}
+              allowDataOverflow
+              tickFormatter={(v) => `${v}%`}
+              stroke="var(--axis)" tickLine={false} axisLine={false} width={52}
+            />
             {zoom === 'zoom' && <ReferenceLine y={80} stroke="var(--axis)" />}
             <Tooltip
               cursor={{ stroke: 'var(--axis)', strokeWidth: 1 }}
