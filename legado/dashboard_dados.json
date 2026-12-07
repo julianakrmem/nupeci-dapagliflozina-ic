@@ -1,0 +1,1526 @@
+{
+ "aviso": "Somente agregados; celulas < 10 suprimidas (null). Fonte: Nexus Cardiometabolico (Precision Data), SIA/SIH-SUS.",
+ "principal": {
+  "fim_dos_dados": "2025-08",
+  "resumo": {
+   "n_coorte": 2722,
+   "n_interromperam": 141,
+   "idade_mediana": 58.0,
+   "pct_fem": 35.9,
+   "seguimento_mediano_meses": 5.0,
+   "seguimento_maximo_meses": 9,
+   "persist_3m": 0.96,
+   "persist_6m": 0.945,
+   "persist_9m": 0.945,
+   "pred_auc_teste": 0.572,
+   "pred_brier_teste": 0.0478,
+   "pred_n_teste": 602,
+   "pred_eventos_teste": 26,
+   "prevalencia_covariaveis_pct": {
+    "dm": 1.4,
+    "drc": 1.1,
+    "fa": 1.7,
+    "isquemica": 25.8,
+    "hipertensao": 4.8,
+    "dialise": "<10",
+    "sacubitril": 59.1,
+    "int_ic_prev": 10.2
+   },
+   "internacoes_ic_em_uso": 113,
+   "pessoas_meses_em_uso": 14701,
+   "pessoas_meses_sem_uso": 167,
+   "taxa_int_ic_100pa_em_uso": 9.22
+  },
+  "faixa_etaria_pct": {
+   "18-59": 54.2,
+   "60-74": 36.1,
+   "75+": 9.7
+  },
+  "persistencia_km": [
+   {
+    "mes": 0,
+    "persistente_pct": 100.0
+   },
+   {
+    "mes": 1,
+    "persistente_pct": 99.3,
+    "em_risco": 2722
+   },
+   {
+    "mes": 2,
+    "persistente_pct": 98.7,
+    "em_risco": 2699
+   },
+   {
+    "mes": 3,
+    "persistente_pct": 96.0,
+    "em_risco": 2676
+   },
+   {
+    "mes": 5,
+    "persistente_pct": 95.5,
+    "em_risco": 2590
+   },
+   {
+    "mes": 6,
+    "persistente_pct": 94.5,
+    "em_risco": 1818
+   }
+  ],
+  "cox_principal": [
+   {
+    "covariate": "idade60_74",
+    "HR": 1.3739,
+    "IC95_inf": 0.9898,
+    "IC95_sup": 1.907,
+    "p": 0.0576
+   },
+   {
+    "covariate": "idade75",
+    "HR": 2.0058,
+    "IC95_inf": 1.2809,
+    "IC95_sup": 3.141,
+    "p": 0.0024
+   },
+   {
+    "covariate": "fem",
+    "HR": 0.9336,
+    "IC95_inf": 0.679,
+    "IC95_sup": 1.2835,
+    "p": 0.6721
+   },
+   {
+    "covariate": "reg_N",
+    "HR": 10.6396,
+    "IC95_inf": 5.2629,
+    "IC95_sup": 21.5094,
+    "p": 0.0
+   },
+   {
+    "covariate": "reg_NE",
+    "HR": 1.2909,
+    "IC95_inf": 0.9018,
+    "IC95_sup": 1.848,
+    "p": 0.1629
+   },
+   {
+    "covariate": "reg_S",
+    "HR": 1.0534,
+    "IC95_inf": 0.6145,
+    "IC95_sup": 1.8058,
+    "p": 0.85
+   },
+   {
+    "covariate": "reg_CO",
+    "HR": 0.7575,
+    "IC95_inf": 0.4079,
+    "IC95_sup": 1.4068,
+    "p": 0.3792
+   },
+   {
+    "covariate": "sacubitril",
+    "HR": 0.7555,
+    "IC95_inf": 0.5535,
+    "IC95_sup": 1.0311,
+    "p": 0.0772
+   },
+   {
+    "covariate": "int_ic_prev",
+    "HR": 1.8565,
+    "IC95_inf": 1.201,
+    "IC95_sup": 2.8699,
+    "p": 0.0054
+   },
+   {
+    "covariate": "isquemica",
+    "HR": 0.951,
+    "IC95_inf": 0.6694,
+    "IC95_sup": 1.3509,
+    "p": 0.7789
+   }
+  ],
+  "cox_todas": [
+   {
+    "covariate": "idade60_74",
+    "HR": 1.3843,
+    "IC95_inf": 0.9973,
+    "IC95_sup": 1.9216,
+    "p": 0.0519
+   },
+   {
+    "covariate": "idade75",
+    "HR": 2.0184,
+    "IC95_inf": 1.2878,
+    "IC95_sup": 3.1635,
+    "p": 0.0022
+   },
+   {
+    "covariate": "fem",
+    "HR": 0.9363,
+    "IC95_inf": 0.6809,
+    "IC95_sup": 1.2876,
+    "p": 0.6857
+   },
+   {
+    "covariate": "dm",
+    "HR": 1.5524,
+    "IC95_inf": 0.5699,
+    "IC95_sup": 4.2288,
+    "p": 0.3897
+   },
+   {
+    "covariate": "drc",
+    "HR": 1.1026,
+    "IC95_inf": 0.2969,
+    "IC95_sup": 4.0949,
+    "p": 0.8841
+   },
+   {
+    "covariate": "fa",
+    "HR": 0.5079,
+    "IC95_inf": 0.1142,
+    "IC95_sup": 2.2598,
+    "p": 0.3738
+   },
+   {
+    "covariate": "isquemica",
+    "HR": 0.9249,
+    "IC95_inf": 0.6496,
+    "IC95_sup": 1.3168,
+    "p": 0.6648
+   },
+   {
+    "covariate": "hipertensao",
+    "HR": 1.491,
+    "IC95_inf": 0.792,
+    "IC95_sup": 2.8072,
+    "p": 0.2159
+   },
+   {
+    "covariate": "sacubitril",
+    "HR": 0.7486,
+    "IC95_inf": 0.5482,
+    "IC95_sup": 1.0224,
+    "p": 0.0686
+   },
+   {
+    "covariate": "int_ic_prev",
+    "HR": 1.8659,
+    "IC95_inf": 1.2064,
+    "IC95_sup": 2.8859,
+    "p": 0.0051
+   },
+   {
+    "covariate": "reg_N",
+    "HR": 10.2237,
+    "IC95_inf": 5.017,
+    "IC95_sup": 20.8337,
+    "p": 0.0
+   },
+   {
+    "covariate": "reg_NE",
+    "HR": 1.3044,
+    "IC95_inf": 0.91,
+    "IC95_sup": 1.8698,
+    "p": 0.1481
+   },
+   {
+    "covariate": "reg_S",
+    "HR": 1.0659,
+    "IC95_inf": 0.621,
+    "IC95_sup": 1.8298,
+    "p": 0.8168
+   },
+   {
+    "covariate": "reg_CO",
+    "HR": 0.7582,
+    "IC95_inf": 0.4082,
+    "IC95_sup": 1.4084,
+    "p": 0.381
+   }
+  ],
+  "por_regiao": [
+   {
+    "regiao": "CO",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "n": 662.0,
+    "interromperam": 40.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 622.0,
+    "pct_interrup": 6.0
+   },
+   {
+    "regiao": "S",
+    "n": 250.0,
+    "interromperam": 13.0,
+    "seguimento_mediano": 5.0,
+    "persistiram": 237.0,
+    "pct_interrup": 5.2
+   },
+   {
+    "regiao": "SE",
+    "n": 1531.0,
+    "interromperam": 71.0,
+    "seguimento_mediano": 5.0,
+    "persistiram": 1460.0,
+    "pct_interrup": 4.6
+   }
+  ],
+  "por_uf": [
+   {
+    "regiao": "CO",
+    "uf_residencia": "DF",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "CO",
+    "uf_residencia": "GO",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "CO",
+    "uf_residencia": "MS",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "CO",
+    "uf_residencia": "MT",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "AC",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "AP",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "PA",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "RO",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "TO",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "AL",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "BA",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "CE",
+    "n": 388.0,
+    "interromperam": 21.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 367.0,
+    "pct_interrup": 5.4
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "MA",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "PB",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "PE",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "PI",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "RN",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "SE",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "S",
+    "uf_residencia": "PR",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "S",
+    "uf_residencia": "RS",
+    "n": 235.0,
+    "interromperam": 13.0,
+    "seguimento_mediano": 5.0,
+    "persistiram": 222.0,
+    "pct_interrup": 5.5
+   },
+   {
+    "regiao": "S",
+    "uf_residencia": "SC",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "ES",
+    "n": 307.0,
+    "interromperam": 18.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 289.0,
+    "pct_interrup": 5.9
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "MG",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "RJ",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "SP",
+    "n": 891.0,
+    "interromperam": 31.0,
+    "seguimento_mediano": 5.0,
+    "persistiram": 860.0,
+    "pct_interrup": 3.5
+   }
+  ]
+ },
+ "sensibilidade": {
+  "fim_dos_dados": "2025-10",
+  "resumo": {
+   "n_coorte": 4429,
+   "n_interromperam": 456,
+   "idade_mediana": 57.0,
+   "pct_fem": 36.4,
+   "seguimento_mediano_meses": 6.0,
+   "seguimento_maximo_meses": 11,
+   "persist_3m": 0.953,
+   "persist_6m": 0.887,
+   "persist_9m": 0.883,
+   "pred_auc_teste": 0.601,
+   "pred_brier_teste": 0.0622,
+   "pred_n_teste": 767,
+   "pred_eventos_teste": 37,
+   "prevalencia_covariaveis_pct": {
+    "dm": 1.4,
+    "drc": 1.1,
+    "fa": 1.8,
+    "isquemica": 26.8,
+    "hipertensao": 5.0,
+    "dialise": "<10",
+    "sacubitril": 55.5,
+    "int_ic_prev": 10.0
+   },
+   "internacoes_ic_em_uso": 182,
+   "pessoas_meses_em_uso": 27394,
+   "pessoas_meses_sem_uso": 519,
+   "taxa_int_ic_100pa_em_uso": 7.97
+  },
+  "faixa_etaria_pct": {
+   "18-59": 57.5,
+   "60-74": 34.4,
+   "75+": 8.1
+  },
+  "persistencia_km": [
+   {
+    "mes": 0,
+    "persistente_pct": 100.0
+   },
+   {
+    "mes": 1,
+    "persistente_pct": 99.1,
+    "em_risco": 4429
+   },
+   {
+    "mes": 2,
+    "persistente_pct": 98.5,
+    "em_risco": 4381
+   },
+   {
+    "mes": 3,
+    "persistente_pct": 95.3,
+    "em_risco": 4348
+   },
+   {
+    "mes": 4,
+    "persistente_pct": 95.0,
+    "em_risco": 4200
+   },
+   {
+    "mes": 5,
+    "persistente_pct": 94.3,
+    "em_risco": 4178
+   },
+   {
+    "mes": 6,
+    "persistente_pct": 88.7,
+    "em_risco": 3333
+   }
+  ],
+  "cox_principal": [
+   {
+    "covariate": "idade60_74",
+    "HR": 1.516,
+    "IC95_inf": 1.2508,
+    "IC95_sup": 1.8374,
+    "p": 0.0
+   },
+   {
+    "covariate": "idade75",
+    "HR": 2.7319,
+    "IC95_inf": 2.116,
+    "IC95_sup": 3.5271,
+    "p": 0.0
+   },
+   {
+    "covariate": "fem",
+    "HR": 0.9283,
+    "IC95_inf": 0.772,
+    "IC95_sup": 1.1162,
+    "p": 0.4288
+   },
+   {
+    "covariate": "reg_N",
+    "HR": 7.0259,
+    "IC95_inf": 4.4799,
+    "IC95_sup": 11.0191,
+    "p": 0.0
+   },
+   {
+    "covariate": "reg_NE",
+    "HR": 1.1161,
+    "IC95_inf": 0.8958,
+    "IC95_sup": 1.3906,
+    "p": 0.3274
+   },
+   {
+    "covariate": "reg_S",
+    "HR": 0.9356,
+    "IC95_inf": 0.6725,
+    "IC95_sup": 1.3016,
+    "p": 0.6928
+   },
+   {
+    "covariate": "reg_CO",
+    "HR": 1.1554,
+    "IC95_inf": 0.8584,
+    "IC95_sup": 1.5551,
+    "p": 0.3408
+   },
+   {
+    "covariate": "sacubitril",
+    "HR": 0.7578,
+    "IC95_inf": 0.6328,
+    "IC95_sup": 0.9075,
+    "p": 0.0026
+   },
+   {
+    "covariate": "int_ic_prev",
+    "HR": 1.3121,
+    "IC95_inf": 0.9908,
+    "IC95_sup": 1.7377,
+    "p": 0.058
+   },
+   {
+    "covariate": "isquemica",
+    "HR": 0.8908,
+    "IC95_inf": 0.7262,
+    "IC95_sup": 1.0927,
+    "p": 0.2671
+   }
+  ],
+  "cox_todas": [
+   {
+    "covariate": "idade60_74",
+    "HR": 1.5103,
+    "IC95_inf": 1.246,
+    "IC95_sup": 1.8308,
+    "p": 0.0
+   },
+   {
+    "covariate": "idade75",
+    "HR": 2.7231,
+    "IC95_inf": 2.1086,
+    "IC95_sup": 3.5167,
+    "p": 0.0
+   },
+   {
+    "covariate": "fem",
+    "HR": 0.9328,
+    "IC95_inf": 0.7756,
+    "IC95_sup": 1.1218,
+    "p": 0.46
+   },
+   {
+    "covariate": "dm",
+    "HR": 0.783,
+    "IC95_inf": 0.3423,
+    "IC95_sup": 1.7908,
+    "p": 0.5622
+   },
+   {
+    "covariate": "drc",
+    "HR": 1.6445,
+    "IC95_inf": 0.8244,
+    "IC95_sup": 3.2804,
+    "p": 0.158
+   },
+   {
+    "covariate": "fa",
+    "HR": 1.1879,
+    "IC95_inf": 0.6451,
+    "IC95_sup": 2.1874,
+    "p": 0.5805
+   },
+   {
+    "covariate": "isquemica",
+    "HR": 0.8872,
+    "IC95_inf": 0.723,
+    "IC95_sup": 1.0886,
+    "p": 0.2517
+   },
+   {
+    "covariate": "hipertensao",
+    "HR": 1.2409,
+    "IC95_inf": 0.8479,
+    "IC95_sup": 1.8161,
+    "p": 0.2665
+   },
+   {
+    "covariate": "sacubitril",
+    "HR": 0.7584,
+    "IC95_inf": 0.6331,
+    "IC95_sup": 0.9083,
+    "p": 0.0027
+   },
+   {
+    "covariate": "int_ic_prev",
+    "HR": 1.3034,
+    "IC95_inf": 0.9839,
+    "IC95_sup": 1.7267,
+    "p": 0.0648
+   },
+   {
+    "covariate": "reg_N",
+    "HR": 7.1242,
+    "IC95_inf": 4.5389,
+    "IC95_sup": 11.182,
+    "p": 0.0
+   },
+   {
+    "covariate": "reg_NE",
+    "HR": 1.1255,
+    "IC95_inf": 0.9025,
+    "IC95_sup": 1.4035,
+    "p": 0.294
+   },
+   {
+    "covariate": "reg_S",
+    "HR": 0.9341,
+    "IC95_inf": 0.671,
+    "IC95_sup": 1.3003,
+    "p": 0.6863
+   },
+   {
+    "covariate": "reg_CO",
+    "HR": 1.1553,
+    "IC95_inf": 0.858,
+    "IC95_sup": 1.5556,
+    "p": 0.3415
+   }
+  ],
+  "por_regiao": [
+   {
+    "regiao": "CO",
+    "n": 455.0,
+    "interromperam": 48.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 407.0,
+    "pct_interrup": 10.5
+   },
+   {
+    "regiao": "N",
+    "n": 43.0,
+    "interromperam": 21.0,
+    "seguimento_mediano": 5.0,
+    "persistiram": 22.0,
+    "pct_interrup": 48.8
+   },
+   {
+    "regiao": "NE",
+    "n": 1009.0,
+    "interromperam": 104.0,
+    "seguimento_mediano": 7.0,
+    "persistiram": 905.0,
+    "pct_interrup": 10.3
+   },
+   {
+    "regiao": "S",
+    "n": 393.0,
+    "interromperam": 36.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 357.0,
+    "pct_interrup": 9.2
+   },
+   {
+    "regiao": "SE",
+    "n": 2529.0,
+    "interromperam": 247.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 2282.0,
+    "pct_interrup": 9.8
+   }
+  ],
+  "por_uf": [
+   {
+    "regiao": "CO",
+    "uf_residencia": "DF",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "CO",
+    "uf_residencia": "GO",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "CO",
+    "uf_residencia": "MS",
+    "n": 171.0,
+    "interromperam": 12.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 159.0,
+    "pct_interrup": 7.0
+   },
+   {
+    "regiao": "CO",
+    "uf_residencia": "MT",
+    "n": 141.0,
+    "interromperam": 27.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 114.0,
+    "pct_interrup": 19.1
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "AC",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "AM",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "AP",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "PA",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "RO",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "N",
+    "uf_residencia": "TO",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "AL",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "BA",
+    "n": 84.0,
+    "interromperam": 10.0,
+    "seguimento_mediano": 5.0,
+    "persistiram": 74.0,
+    "pct_interrup": 11.9
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "CE",
+    "n": 537.0,
+    "interromperam": 55.0,
+    "seguimento_mediano": 7.0,
+    "persistiram": 482.0,
+    "pct_interrup": 10.2
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "MA",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "PB",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "PE",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "PI",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "RN",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "NE",
+    "uf_residencia": "SE",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "S",
+    "uf_residencia": "PR",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "S",
+    "uf_residencia": "RS",
+    "n": 347.0,
+    "interromperam": 35.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 312.0,
+    "pct_interrup": 10.1
+   },
+   {
+    "regiao": "S",
+    "uf_residencia": "SC",
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "ES",
+    "n": 383.0,
+    "interromperam": 30.0,
+    "seguimento_mediano": 8.0,
+    "persistiram": 353.0,
+    "pct_interrup": 7.8
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "MG",
+    "n": 231.0,
+    "interromperam": 22.0,
+    "seguimento_mediano": 4.0,
+    "persistiram": 209.0,
+    "pct_interrup": 9.5
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "RJ",
+    "n": 391.0,
+    "interromperam": 25.0,
+    "seguimento_mediano": 7.0,
+    "persistiram": 366.0,
+    "pct_interrup": 6.4
+   },
+   {
+    "regiao": "SE",
+    "uf_residencia": "SP",
+    "n": 1524.0,
+    "interromperam": 170.0,
+    "seguimento_mediano": 6.0,
+    "persistiram": 1354.0,
+    "pct_interrup": 11.2
+   }
+  ]
+ },
+ "fluxograma": [
+  {
+   "etapa": "Pacientes com dapagliflozina (2022-2025)",
+   "n": 148624
+  },
+  {
+   "etapa": "Novos usuarios (1a dispensacao a partir de 01/2023, sem uso em 2022)",
+   "n": 135638
+  },
+  {
+   "etapa": "Indicacao de IC (CID I50) na primeira dispensacao",
+   "n": 9728
+  },
+  {
+   "etapa": "Idade 18 a 119 anos",
+   "n": 9728
+  },
+  {
+   "etapa": "Entrada com seguimento minimo possivel (ate GAP+1 meses antes do fim)",
+   "n": 4429
+  }
+ ],
+ "fluxograma_principal": [
+  {
+   "etapa": "Pacientes com dapagliflozina (2022-2025)",
+   "n": 148624
+  },
+  {
+   "etapa": "Novos usuarios (1a dispensacao a partir de 01/2023, sem uso em 2022)",
+   "n": 135638
+  },
+  {
+   "etapa": "Indicacao de IC (CID I50) na primeira dispensacao",
+   "n": 9728
+  },
+  {
+   "etapa": "Idade 18 a 119 anos",
+   "n": 9728
+  },
+  {
+   "etapa": "Entrada com seguimento minimo possivel (ate GAP+1 meses antes do fim)",
+   "n": 2722
+  }
+ ],
+ "inicios_ic_por_mes": [
+  {
+   "mes": "2024-11",
+   "n": 50
+  },
+  {
+   "mes": "2024-12",
+   "n": 199
+  },
+  {
+   "mes": "2025-01",
+   "n": 353
+  },
+  {
+   "mes": "2025-02",
+   "n": 608
+  },
+  {
+   "mes": "2025-03",
+   "n": 736
+  },
+  {
+   "mes": "2025-04",
+   "n": 776
+  },
+  {
+   "mes": "2025-05",
+   "n": 869
+  },
+  {
+   "mes": "2025-06",
+   "n": 838
+  },
+  {
+   "mes": "2025-07",
+   "n": 1041
+  },
+  {
+   "mes": "2025-08",
+   "n": 1614
+  },
+  {
+   "mes": "2025-09",
+   "n": 1041
+  },
+  {
+   "mes": "2025-10",
+   "n": 663
+  },
+  {
+   "mes": "2025-11",
+   "n": 566
+  },
+  {
+   "mes": "2025-12",
+   "n": 374
+  }
+ ],
+ "inicios_ic_uf_ano": [
+  {
+   "uf_residencia": "AC",
+   "ano": 2025,
+   "n": 10.0
+  },
+  {
+   "uf_residencia": "AL",
+   "ano": 2025,
+   "n": 37.0
+  },
+  {
+   "uf_residencia": "AM",
+   "ano": 2025,
+   "n": null
+  },
+  {
+   "uf_residencia": "AP",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "AP",
+   "ano": 2025,
+   "n": null
+  },
+  {
+   "uf_residencia": "BA",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "BA",
+   "ano": 2025,
+   "n": 360.0
+  },
+  {
+   "uf_residencia": "CE",
+   "ano": 2024,
+   "n": 66.0
+  },
+  {
+   "uf_residencia": "CE",
+   "ano": 2025,
+   "n": 849.0
+  },
+  {
+   "uf_residencia": "DF",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "DF",
+   "ano": 2025,
+   "n": 292.0
+  },
+  {
+   "uf_residencia": "ES",
+   "ano": 2024,
+   "n": 78.0
+  },
+  {
+   "uf_residencia": "ES",
+   "ano": 2025,
+   "n": 443.0
+  },
+  {
+   "uf_residencia": "GO",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "GO",
+   "ano": 2025,
+   "n": 43.0
+  },
+  {
+   "uf_residencia": "MA",
+   "ano": 2025,
+   "n": 41.0
+  },
+  {
+   "uf_residencia": "MG",
+   "ano": 2025,
+   "n": 645.0
+  },
+  {
+   "uf_residencia": "MS",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "MS",
+   "ano": 2025,
+   "n": 311.0
+  },
+  {
+   "uf_residencia": "MT",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "MT",
+   "ano": 2025,
+   "n": 291.0
+  },
+  {
+   "uf_residencia": "PA",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "PA",
+   "ano": 2025,
+   "n": 37.0
+  },
+  {
+   "uf_residencia": "PB",
+   "ano": 2024,
+   "n": 20.0
+  },
+  {
+   "uf_residencia": "PB",
+   "ano": 2025,
+   "n": 244.0
+  },
+  {
+   "uf_residencia": "PE",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "PE",
+   "ano": 2025,
+   "n": 176.0
+  },
+  {
+   "uf_residencia": "PI",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "PI",
+   "ano": 2025,
+   "n": 56.0
+  },
+  {
+   "uf_residencia": "PR",
+   "ano": 2025,
+   "n": 1715.0
+  },
+  {
+   "uf_residencia": "RJ",
+   "ano": 2024,
+   "n": 10.0
+  },
+  {
+   "uf_residencia": "RJ",
+   "ano": 2025,
+   "n": 689.0
+  },
+  {
+   "uf_residencia": "RN",
+   "ano": 2025,
+   "n": null
+  },
+  {
+   "uf_residencia": "RO",
+   "ano": 2025,
+   "n": 22.0
+  },
+  {
+   "uf_residencia": "RS",
+   "ano": 2024,
+   "n": 43.0
+  },
+  {
+   "uf_residencia": "RS",
+   "ano": 2025,
+   "n": 563.0
+  },
+  {
+   "uf_residencia": "SC",
+   "ano": 2025,
+   "n": 170.0
+  },
+  {
+   "uf_residencia": "SE",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "SE",
+   "ano": 2025,
+   "n": 120.0
+  },
+  {
+   "uf_residencia": "SP",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "SP",
+   "ano": 2025,
+   "n": 2338.0
+  },
+  {
+   "uf_residencia": "TO",
+   "ano": 2024,
+   "n": null
+  },
+  {
+   "uf_residencia": "TO",
+   "ano": 2025,
+   "n": null
+  }
+ ],
+ "dapa_pacientes_ano_indicacao": [
+  {
+   "ano": 2022,
+   "ind": "E11",
+   "n": 12986.0
+  },
+  {
+   "ano": 2023,
+   "ind": "E11",
+   "n": 32604.0
+  },
+  {
+   "ano": 2024,
+   "ind": "E11",
+   "n": 89178.0
+  },
+  {
+   "ano": 2024,
+   "ind": "I50",
+   "n": 255.0
+  },
+  {
+   "ano": 2024,
+   "ind": "N18",
+   "n": null
+  },
+  {
+   "ano": 2025,
+   "ind": "E11",
+   "n": 120947.0
+  },
+  {
+   "ano": 2025,
+   "ind": "I50",
+   "n": 10394.0
+  },
+  {
+   "ano": 2025,
+   "ind": "N18",
+   "n": 338.0
+  }
+ ],
+ "medicamentos_ceaf_coorte": [
+  {
+   "proc_id": 604830025,
+   "medicamento": "SACUBITRIL VALSARTANA SÓDICA HIDRATADA 100 MG (POR COMPRIMIDO)",
+   "pacientes": 980,
+   "ate_entrada": 811.0,
+   "depois_entrada": 738.0,
+   "pct_coorte": 36.0
+  },
+  {
+   "proc_id": 604830033,
+   "medicamento": "SACUBITRIL VALSARTANA SÓDICA HIDRATADA 200 MG (POR COMPRIMIDO)",
+   "pacientes": 738,
+   "ate_entrada": 595.0,
+   "depois_entrada": 709.0,
+   "pct_coorte": 27.1
+  },
+  {
+   "proc_id": 604830017,
+   "medicamento": "SACUBITRIL VALSARTANA SÓDICA HIDRATADA 50 MG (POR COMPRIMIDO)",
+   "pacientes": 719,
+   "ate_entrada": 665.0,
+   "depois_entrada": 542.0,
+   "pct_coorte": 26.4
+  },
+  {
+   "proc_id": 604360037,
+   "medicamento": "ATORVASTATINA 40 MG (POR COMPRIMIDO)",
+   "pacientes": 446,
+   "ate_entrada": 344.0,
+   "depois_entrada": 403.0,
+   "pct_coorte": 16.4
+  },
+  {
+   "proc_id": 604330022,
+   "medicamento": "CLOPIDOGREL 75 MG (POR COMPRIMIDO)",
+   "pacientes": 182,
+   "ate_entrada": 170.0,
+   "depois_entrada": 118.0,
+   "pct_coorte": 6.7
+  },
+  {
+   "proc_id": 604360029,
+   "medicamento": "ATORVASTATINA 20 MG (POR COMPRIMIDO)",
+   "pacientes": 176,
+   "ate_entrada": 120.0,
+   "depois_entrada": 140.0,
+   "pct_coorte": 6.5
+  },
+  {
+   "proc_id": 604360045,
+   "medicamento": "ATORVASTATINA 80 MG (POR COMPRIMIDO)",
+   "pacientes": 82,
+   "ate_entrada": 69.0,
+   "depois_entrada": 72.0,
+   "pct_coorte": 3.0
+  },
+  {
+   "proc_id": 604040040,
+   "medicamento": "FORMOTEROL 12 MCG + BUDESONIDA 400 MCG  (POR CAPSULA INALANTE)",
+   "pacientes": 35,
+   "ate_entrada": 31.0,
+   "depois_entrada": 31.0,
+   "pct_coorte": 1.3
+  },
+  {
+   "proc_id": 604040059,
+   "medicamento": "FORMOTEROL 12 MCG + BUDESONIDA 400 MCG PO INALANTE (POR FRASCO DE 60 DOSES)",
+   "pacientes": 34,
+   "ate_entrada": 30.0,
+   "depois_entrada": 20.0,
+   "pct_coorte": 1.2
+  },
+  {
+   "proc_id": 604850018,
+   "medicamento": "BROMETO DE UMECLIDÍNIO 62,5 MCG + TRIFENATATO DE VILANTEROL 25 MCG (PÓ INALANTE)",
+   "pacientes": 32,
+   "ate_entrada": 23.0,
+   "depois_entrada": 30.0,
+   "pct_coorte": 1.2
+  },
+  {
+   "proc_id": 604500017,
+   "medicamento": "GABAPENTINA 300 MG (POR CAPSULA)",
+   "pacientes": 23,
+   "ate_entrada": 17.0,
+   "depois_entrada": 16.0,
+   "pct_coorte": 0.8
+  },
+  {
+   "proc_id": 604270038,
+   "medicamento": "CIPROFIBRATO 100 MG (POR COMPRIMIDO)",
+   "pacientes": 19,
+   "ate_entrada": 17.0,
+   "depois_entrada": 11.0,
+   "pct_coorte": 0.7
+  },
+  {
+   "proc_id": 604470045,
+   "medicamento": "ALFAEPOETINA 4.000 UI INJETAVEL (POR FRASCO-AMPOLA)",
+   "pacientes": 12,
+   "ate_entrada": null,
+   "depois_entrada": null,
+   "pct_coorte": 0.4
+  },
+  {
+   "proc_id": 604850026,
+   "medicamento": "BROMETO DE TIOTRÓPIO MONOIDRATADO 2,5 MCG + CLORIDRATO DE OLODATEROL 2,5 MCG (SOLUÇÃO PARA INALAÇÃO ORAL))",
+   "pacientes": 12,
+   "ate_entrada": 11.0,
+   "depois_entrada": null,
+   "pct_coorte": 0.4
+  },
+  {
+   "proc_id": 604360010,
+   "medicamento": "ATORVASTATINA 10 MG (POR COMPRIMIDO)",
+   "pacientes": 10,
+   "ate_entrada": null,
+   "depois_entrada": 10.0,
+   "pct_coorte": 0.4
+  },
+  {
+   "proc_id": 604280076,
+   "medicamento": "BUDESONIDA 400 MCG (POR CAPSULA INALANTE)",
+   "pacientes": 10,
+   "ate_entrada": 10.0,
+   "depois_entrada": null,
+   "pct_coorte": 0.4
+  }
+ ]
+}

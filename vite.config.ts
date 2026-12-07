@@ -1,0 +1,8 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// base relativa: funciona em https://<usuario>.github.io/<repo>/ sem configuração extra
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+})
