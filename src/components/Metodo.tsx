@@ -63,32 +63,6 @@ export function SemEfeito({ dados, corte }: { dados: Dados; corte: CorteKey }) {
   )
 }
 
-export function Predicao({ dados }: { dados: Dados }) {
-  return (
-    <Card title="Desempenho preditivo" sub="Modelo avaliado em amostra de teste. AUC de 0,5 equivale ao acaso; por isso o perfil de risco serve para priorizar, não para prever.">
-      <div className="table-wrap" style={{ maxHeight: 'none' }}>
-        <table>
-          <thead><tr><th>Corte</th><th className="num">AUC (teste)</th><th className="num">Brier</th><th className="num">n teste</th><th className="num">Eventos no teste</th></tr></thead>
-          <tbody>
-            {(['principal', 'sensibilidade'] as const).map((k) => {
-              const r = dados[k].resumo
-              return (
-                <tr key={k}>
-                  <td>{k === 'principal' ? 'Principal' : 'Sensibilidade'} (até {fmtMesLongo(dados[k].fim_dos_dados)})</td>
-                  <td className="num">{fmtNum(r.pred_auc_teste, 3)}</td>
-                  <td className="num">{fmtNum(r.pred_brier_teste, 4)}</td>
-                  <td className="num">{fmtInt(r.pred_n_teste)}</td>
-                  <td className="num">{fmtInt(r.pred_eventos_teste)}</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
-    </Card>
-  )
-}
-
 export function Definicoes({ dados }: { dados: Dados }) {
   return (
     <Card title="Definições, decisões e limitações">

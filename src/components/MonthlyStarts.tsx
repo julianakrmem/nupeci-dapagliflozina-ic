@@ -5,7 +5,7 @@ import { addMeses, fmtInt, fmtMes, fmtMesLongo } from '../format'
 import { Card, Seg, TT } from './ui'
 
 /** Janela de entrada: até fim_dos_dados − 4 meses (GAP de 3 meses + 1). A soma confere com n_coorte. */
-export function janelaEntrada(fim: string) {
+function janelaEntrada(fim: string) {
   return addMeses(fim, -4)
 }
 

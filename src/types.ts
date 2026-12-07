@@ -27,11 +27,11 @@ export interface Resumo {
   seguimento_maximo_meses: number
   persist_3m: number
   persist_6m: number
-  persist_9m: number
-  pred_auc_teste: number
-  pred_brier_teste: number
-  pred_n_teste: number
-  pred_eventos_teste: number
+  persist_9m: number | null
+  pred_auc_teste: number | null
+  pred_brier_teste: number | null
+  pred_n_teste: number | null
+  pred_eventos_teste: number | null
   prevalencia_covariaveis_pct: Record<string, number | string>
   internacoes_ic_em_uso: number
   pessoas_meses_em_uso: number

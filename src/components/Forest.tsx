@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Dados, Cox, CorteKey } from '../types'
 import { fmtNum, fmtP } from '../format'
 import { COVARIAVEIS, ORDEM_GRUPOS } from '../labels'
@@ -22,7 +22,7 @@ export function Forest({ dados, corte }: { dados: Dados; corte: CorteKey }) {
   }, [])
 
   const cortes: CorteKey[] = mostrar === 'ambos' ? ['principal', 'sensibilidade'] : [corte]
-  const get = (k: CorteKey, cov: string) => dados[k][modelo].find((c) => c.covariate === cov)
+  const get = useCallback((k: CorteKey, cov: string) => dados[k][modelo].find((c) => c.covariate === cov), [dados, modelo])
 
   type Linha = { tipo: 'grupo'; nome: string } | { tipo: 'cov'; cov: string }
   const linhas: Linha[] = useMemo(() => {
@@ -37,7 +37,7 @@ export function Forest({ dados, corte }: { dados: Dados; corte: CorteKey }) {
       if (!doGrupo.length) return []
       return [{ tipo: 'grupo' as const, nome: g }, ...doGrupo.map((cov) => ({ tipo: 'cov' as const, cov }))]
     })
-  }, [dados, modelo, ordem, corte])
+  }, [dados, modelo, ordem, corte, get])
 
   const W = largura, LBL = Math.min(300, Math.round(W * 0.3)), R = 160, ROW = 30
   const plotW = W - LBL - R

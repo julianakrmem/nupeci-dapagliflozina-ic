@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, LabelList } from 'recharts'
 import type { Dados, CorteKey, GrupoRow } from '../types'
 import { fmtInt, fmtNum, fmtPct, fmtMesLongo } from '../format'
@@ -24,10 +24,13 @@ export function Geografia({ dados, corte }: { dados: Dados; corte: CorteKey }) {
 
   const c = dados[corte]
   const ufRows = useMemo(() => Object.fromEntries(c.por_uf.map((r) => [r.uf_residencia!, r])), [c])
-  const inicios = (ano: number) =>
-    Object.fromEntries(dados.inicios_ic_uf_ano.filter((r) => r.ano === ano).map((r) => [r.uf_residencia, r.n]))
-  const ini2025 = useMemo(() => inicios(2025), [dados])
-  const ini2024 = useMemo(() => inicios(2024), [dados])
+  const porAno = dados.inicios_ic_uf_ano
+  const inicios = useCallback(
+    (ano: number) => Object.fromEntries(porAno.filter((r) => r.ano === ano).map((r) => [r.uf_residencia, r.n])),
+    [porAno],
+  )
+  const ini2025 = useMemo(() => inicios(2025), [inicios])
+  const ini2024 = useMemo(() => inicios(2024), [inicios])
 
   const valor = (u: string): { v: number | null; estado: 'ok' | 'sup' | 'sem' } => {
     if (metrica === 'inicios2025') {
