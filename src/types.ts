@@ -43,7 +43,15 @@ export interface Corte {
   fim_dos_dados: string
   resumo: Resumo
   faixa_etaria_pct: Record<string, number>
-  persistencia_km: { mes: number; persistente_pct: number; em_risco?: number }[]
+  persistencia_km: {
+    mes: number
+    persistente_pct: number
+    em_risco?: number
+    /** Opcionais: se o reexport trouxer os limites do ajuste original, o painel usa esses em vez de reconstruir. */
+    eventos?: number
+    ic_inf?: number
+    ic_sup?: number
+  }[]
   cox_principal: Cox[]
   cox_todas: Cox[]
   por_regiao: GrupoRow[]

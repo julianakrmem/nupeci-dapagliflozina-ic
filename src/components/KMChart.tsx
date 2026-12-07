@@ -1,24 +1,40 @@
 import { useMemo, useState } from 'react'
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from 'recharts'
+import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from 'recharts'
 import type { Dados, CorteKey } from '../types'
 import { fmtInt, fmtPct, fmtMesLongo } from '../format'
 import { Card, Seg, TT, Termo } from './ui'
+import { faixaKM } from '../km'
 
 export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
   const [zoom, setZoom] = useState<'zoom' | 'full'>('zoom')
   const [mostrar, setMostrar] = useState<'ambos' | 'atual'>('ambos')
   const km6 = dados[corte].persistencia_km.find((x) => x.mes === 6)
 
+  const faixas = useMemo(
+    () => ({ principal: faixaKM(dados, 'principal'), sensibilidade: faixaKM(dados, 'sensibilidade') }),
+    [dados],
+  )
+
   const data = useMemo(() => {
     const meses = new Set<number>()
-    dados.principal.persistencia_km.forEach((p) => meses.add(p.mes))
-    dados.sensibilidade.persistencia_km.forEach((p) => meses.add(p.mes))
+    faixas.principal.pontos.forEach((p) => meses.add(p.mes))
+    faixas.sensibilidade.pontos.forEach((p) => meses.add(p.mes))
     return [...meses].sort((a, b) => a - b).map((mes) => {
-      const p = dados.principal.persistencia_km.find((x) => x.mes === mes)
-      const s = dados.sensibilidade.persistencia_km.find((x) => x.mes === mes)
-      return { mes, principal: p?.persistente_pct, sensibilidade: s?.persistente_pct, rP: p?.em_risco, rS: s?.em_risco }
+      const p = faixas.principal.pontos.find((x) => x.mes === mes)
+      const s = faixas.sensibilidade.pontos.find((x) => x.mes === mes)
+      return {
+        mes,
+        principal: p?.pct, sensibilidade: s?.pct,
+        rP: p?.emRisco, rS: s?.emRisco,
+        faixaPrincipal: p?.ic ?? undefined,
+        faixaSensibilidade: s?.ic ?? undefined,
+      }
     })
-  }, [dados])
+  }, [faixas])
+
+  const reconstruido = faixas[corte].reconstruido
+  const ic3 = faixas[corte].pontos.find((p) => p.mes === 3)?.ic
+  const ic6 = faixas[corte].pontos.find((p) => p.mes === 6)?.ic
 
   const series = [
     { key: 'principal' as const, color: 'var(--series-1)', nome: `Principal (até ${fmtMesLongo(dados.principal.fim_dos_dados)})` },
@@ -49,7 +65,7 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
       </div>
       <div style={{ height: 300 }}>
         <ResponsiveContainer>
-          <LineChart data={data} margin={{ top: 10, right: 24, bottom: 4, left: -8 }}>
+          <ComposedChart data={data} margin={{ top: 10, right: 24, bottom: 4, left: -8 }}>
             <CartesianGrid vertical={false} stroke="var(--grid)" />
             <XAxis dataKey="mes" type="number" domain={[0, 6]} ticks={[0, 1, 2, 3, 4, 5, 6]} tickFormatter={(m) => `${m}m`} stroke="var(--axis)" tickLine={false} />
             <YAxis domain={zoom === 'zoom' ? [80, 100] : [0, 100]} tickFormatter={(v) => `${v}%`} stroke="var(--axis)" tickLine={false} axisLine={false} width={52} />
@@ -66,8 +82,10 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
                       const v = d[s.key]
                       const r = s.key === 'principal' ? d.rP : d.rS
                       if (v == null) return [{ k: s.key === 'principal' ? 'Principal' : 'Sensibilidade', v: 'sem evento novo', sw: s.color, swClass: 'line' }]
+                      const ic = s.key === 'principal' ? d.faixaPrincipal : d.faixaSensibilidade
                       return [
                         { k: s.key === 'principal' ? 'Principal' : 'Sensibilidade', v: fmtPct(v), sw: s.color, swClass: 'line' },
+                        ...(ic ? [{ k: '  IC 95%', v: `${fmtPct(ic[0])} – ${fmtPct(ic[1])}` }] : []),
                         ...(r ? [{ k: '  em risco', v: fmtInt(r) }] : []),
                       ]
                     })}
@@ -75,6 +93,20 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
                 )
               }}
             />
+            {series.map((s) => (
+              <Area
+                key={`faixa-${s.key}`}
+                dataKey={s.key === 'principal' ? 'faixaPrincipal' : 'faixaSensibilidade'}
+                type="stepAfter"
+                connectNulls
+                stroke="none"
+                fill={s.color}
+                fillOpacity={s.key === corte || mostrar === 'atual' ? 0.16 : 0.08}
+                activeDot={false}
+                isAnimationActive={false}
+                legendType="none"
+              />
+            ))}
             {series.map((s) => (
               <Line
                 key={s.key}
@@ -89,15 +121,15 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
                 isAnimationActive
               />
             ))}
-          </LineChart>
+          </ComposedChart>
         </ResponsiveContainer>
       </div>
       {km6 && (
         <p className="prose" style={{ marginTop: 12 }}>
           <strong>A estimativa de 6 meses se apoia em poucos pacientes.</strong> Os {fmtPct((km6.persistente_pct))} aos 6 meses no corte
           {corte === 'principal' ? ' principal' : ' de sensibilidade'} são calculados com {fmtInt(km6.em_risco)} pacientes ainda em risco
-          naquele mês — contra {fmtInt(dados[corte].resumo.n_coorte)} no início. A coorte é recente, então a curva fica cada vez mais
-          incerta à direita, e os dados agregados não trazem o intervalo de confiança da estimativa.
+          naquele mês — contra {fmtInt(dados[corte].resumo.n_coorte)} no início. É o que a faixa mostra: o intervalo de confiança
+          abre de {fmtPct(ic3?.[0])} – {fmtPct(ic3?.[1])} aos 3 meses para {fmtPct(ic6?.[0])} – {fmtPct(ic6?.[1])} aos 6.
         </p>
       )}
       {km6 && (
@@ -108,6 +140,19 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
         </p>
       )}
       <p className="note">
+        <strong>Sobre a faixa:</strong>{' '}
+        {reconstruido ? (
+          <>
+            é o IC 95% de{' '}
+            <Termo explica="Fórmula padrão para o erro-padrão da curva de Kaplan-Meier, acumulando a contribuição de cada intervalo com eventos.">Greenwood</Termo>{' '}
+            com transformação log-log, <strong>reconstruído aqui a partir dos dados agregados</strong> — não veio do ajuste original.
+            Os dados publicados trazem persistência e número em risco de cada mês; os eventos do intervalo são recuperados por álgebra
+            e alimentam a fórmula. É uma aproximação de tábua de vida, que trata cada mês como um intervalo em vez de usar os tempos
+            exatos de evento. O arredondamento das percentagens publicadas desloca os limites em no máximo 0,06 ponto percentual.
+          </>
+        ) : (
+          <>é o IC 95% do ajuste original, como publicado nos dados agregados.</>
+        )}{' '}
         Quem não interrompeu é{' '}
         <Termo explica="Sair do acompanhamento sem ter interrompido: o paciente entra no cálculo até o ponto em que foi observado e sai depois dele.">censurado</Termo>{' '}
         3 meses antes do fim dos dados, último ponto em que uma interrupção ainda podia ser vista.
