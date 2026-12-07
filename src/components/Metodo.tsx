@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Dados, CorteKey } from '../types'
 import { fmtInt, fmtNum, fmtPct, fmtMesLongo } from '../format'
 import { DATA_URL } from '../data'
+import { CORTE_NOME, REGIOES } from '../labels'
 import { Card, Seg } from './ui'
 
 export function Fluxograma({ dados, corte }: { dados: Dados; corte: CorteKey }) {
@@ -41,6 +42,87 @@ export function Fluxograma({ dados, corte }: { dados: Dados; corte: CorteKey }) 
         })}
       </div>
       <p className="note">{escala === 'log' ? 'Escala logarítmica para que as etapas pequenas fiquem visíveis.' : 'Escala linear: as etapas finais ficam pequenas perto do total de usuários.'}</p>
+    </Card>
+  )
+}
+
+export function Populacao({ dados, corte }: { dados: Dados; corte: CorteKey }) {
+  const c = dados[corte]
+  const r = c.resumo
+  const fx = c.faixa_etaria_pct
+  const prev = r.prevalencia_covariaveis_pct
+  const pct = (v: number | string | undefined) => (typeof v === 'number' ? fmtPct(v) : (v ?? '—'))
+  const regioes = c.por_regiao
+    .filter((x) => x.n != null)
+    .sort((a, b) => (b.n ?? 0) - (a.n ?? 0))
+  const suprimidas = c.por_regiao.filter((x) => x.n == null).length
+
+  return (
+    <Card
+      title="População final analisada"
+      sub={`Quem são os ${fmtInt(r.n_coorte)} pacientes que entraram na análise, depois de todas as exclusões do fluxograma. Corte ${CORTE_NOME[corte].toLowerCase()} (até ${fmtMesLongo(c.fim_dos_dados)}).`}
+    >
+      <div className="stats-row">
+        <div className="stat"><div className="label">Pacientes analisados</div><div className="value">{fmtInt(r.n_coorte)}</div></div>
+        <div className="stat"><div className="label">Idade mediana</div><div className="value">{fmtNum(r.idade_mediana, 0)} anos</div></div>
+        <div className="stat"><div className="label">Mulheres</div><div className="value">{fmtPct(r.pct_fem)}</div></div>
+        <div className="stat"><div className="label">Seguimento mediano</div><div className="value">{fmtNum(r.seguimento_mediano_meses, 0)} meses</div></div>
+        <div className="stat"><div className="label">Interrupções observadas</div><div className="value">{fmtInt(r.n_interromperam)}</div></div>
+      </div>
+
+      <div className="grid cols-2" style={{ marginTop: 16 }}>
+        <div>
+          <h4 className="sub-h">Faixa etária na entrada</h4>
+          <table className="mini">
+            <tbody>
+              <tr><td>18 a 59 anos</td><td className="num">{fmtPct(fx['18-59'])}</td></tr>
+              <tr><td>60 a 74 anos</td><td className="num">{fmtPct(fx['60-74'])}</td></tr>
+              <tr><td>75 anos ou mais</td><td className="num">{fmtPct(fx['75+'])}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h4 className="sub-h">Registrado na entrada</h4>
+          <table className="mini">
+            <tbody>
+              <tr><td>Sacubitril/valsartana</td><td className="num">{pct(prev.sacubitril)}</td></tr>
+              <tr><td>Doença isquêmica</td><td className="num">{pct(prev.isquemica)}</td></tr>
+              <tr><td>Internação por IC no ano anterior</td><td className="num">{pct(prev.int_ic_prev)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h4 className="sub-h" style={{ marginTop: 18 }}>Distribuição por região</h4>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Região</th><th className="num">Pacientes</th><th className="num">Interromperam</th><th className="num">% interrupção</th><th className="num">Seguimento mediano</th></tr>
+          </thead>
+          <tbody>
+            {regioes.map((x) => (
+              <tr key={x.regiao}>
+                <td>{REGIOES[x.regiao]}</td>
+                <td className="num">{fmtInt(x.n)}</td>
+                <td className="num">{fmtInt(x.interromperam)}</td>
+                <td className="num">{fmtPct(x.pct_interrup)}</td>
+                <td className="num">{fmtNum(x.seguimento_mediano, 0)} meses</td>
+              </tr>
+            ))}
+            {suprimidas > 0 && (
+              <tr><td className="sup" colSpan={5}>{suprimidas === 1 ? 'Uma região fica suprimida' : `${suprimidas} regiões ficam suprimidas`} (célula menor que 10). Os pacientes continuam na análise; só não podem ser mostrados aqui. A quebra por UF está na aba Panorama.</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="prose" style={{ marginTop: 14 }}>
+        A coorte é mais jovem do que a IC brasileira típica (mediana de {fmtNum(r.idade_mediana, 0)} anos, com {fmtPct(fx['75+'])} acima de 75):
+        o Componente Especializado exige laudo e acompanhamento, e o PCDT restringe o sacubitril/valsartana a menores de 75 anos,
+        o que seleciona quem chega a essa porta. Por isso os achados valem para a população em cuidado especializado,
+        e não para toda a IC no SUS. As comorbidades registradas estão muito abaixo do esperado na IC porque a base enxerga
+        só o que passa pelo SIA/SIH — não a atenção básica.
+      </p>
     </Card>
   )
 }

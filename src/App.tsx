@@ -10,19 +10,19 @@ import { Geografia } from './components/Geografia'
 import { Forest } from './components/Forest'
 import { Perfil } from './components/Perfil'
 import { PerfilEntrada, Medicamentos, Indicacoes } from './components/PerfilCoorte'
-import { Fluxograma, SemEfeito, Definicoes } from './components/Metodo'
+import { Fluxograma, Populacao, SemEfeito, Definicoes } from './components/Metodo'
 
 const ABAS = [
-  { id: 'panorama', nome: 'Panorama' },
+  { id: 'metodo', nome: 'Método' },
+  { id: 'panorama', nome: 'Resultados' },
   { id: 'risco', nome: 'Risco de interromper' },
   { id: 'perfil', nome: 'Perfil e medicamentos' },
-  { id: 'metodo', nome: 'Método' },
 ] as const
 type Aba = (typeof ABAS)[number]['id']
 
 const abaDoHash = (): Aba => {
   const h = window.location.hash.replace('#', '')
-  return (ABAS.find((a) => a.id === h)?.id ?? 'panorama') as Aba
+  return (ABAS.find((a) => a.id === h)?.id ?? 'metodo') as Aba
 }
 
 export default function App() {
@@ -111,8 +111,9 @@ export default function App() {
         {aba === 'metodo' && (
           <>
             <Fluxograma dados={dados} corte={corte} />
-            <SemEfeito dados={dados} corte={corte} />
+            <Populacao dados={dados} corte={corte} />
             <Definicoes dados={dados} />
+            <SemEfeito dados={dados} corte={corte} />
           </>
         )}
       </main>
