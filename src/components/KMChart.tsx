@@ -19,7 +19,7 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
     const meses = new Set<number>()
     faixas.principal.pontos.forEach((p) => meses.add(p.mes))
     faixas.sensibilidade.pontos.forEach((p) => meses.add(p.mes))
-    return [...meses].sort((a, b) => a - b).map((mes) => {
+    const linhas = [...meses].sort((a, b) => a - b).map((mes) => {
       const p = faixas.principal.pontos.find((x) => x.mes === mes)
       const s = faixas.sensibilidade.pontos.find((x) => x.mes === mes)
       return {
@@ -28,9 +28,16 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
         rP: p?.emRisco, rS: s?.emRisco,
         faixaPrincipal: p?.ic ?? undefined,
         faixaSensibilidade: s?.ic ?? undefined,
+        terminal: false,
       }
     })
+    // Repete o último ponto meio mês adiante: numa curva em degrau, o último patamar
+    // (e a faixa mais larga, que é justamente a dos 6 meses) teria largura zero sem ele.
+    const ultimo = linhas[linhas.length - 1]
+    return ultimo ? [...linhas, { ...ultimo, mes: ultimo.mes + 0.5, terminal: true }] : linhas
   }, [faixas])
+
+  const mesMax = data.length ? data[data.length - 1].mes : 6
 
   const reconstruido = faixas[corte].reconstruido
   const ic3 = faixas[corte].pontos.find((p) => p.mes === 3)?.ic
@@ -67,7 +74,7 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
         <ResponsiveContainer>
           <ComposedChart data={data} margin={{ top: 10, right: 24, bottom: 4, left: -8 }}>
             <CartesianGrid vertical={false} stroke="var(--grid)" />
-            <XAxis dataKey="mes" type="number" domain={[0, 6]} ticks={[0, 1, 2, 3, 4, 5, 6]} tickFormatter={(m) => `${m}m`} stroke="var(--axis)" tickLine={false} />
+            <XAxis dataKey="mes" type="number" domain={[0, mesMax]} ticks={[0, 1, 2, 3, 4, 5, 6]} tickFormatter={(m) => `${m}m`} stroke="var(--axis)" tickLine={false} />
             <YAxis
               domain={zoom === 'zoom' ? [80, 100] : [0, 100]}
               ticks={zoom === 'zoom' ? [80, 85, 90, 95, 100] : [0, 25, 50, 75, 100]}
@@ -81,6 +88,7 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null
                 const d = payload[0].payload as (typeof data)[number]
+                if (d.terminal) return null
                 return (
                   <TT
                     title={`Mês ${label}`}
@@ -122,7 +130,11 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
                 stroke={s.color}
                 strokeWidth={s.key === corte ? 2.5 : 2}
                 strokeOpacity={s.key === corte || mostrar === 'atual' ? 1 : 0.55}
-                dot={{ r: 4, fill: s.color, stroke: 'var(--surface-1)', strokeWidth: 2 }}
+                dot={(props: { cx?: number; cy?: number; payload?: { terminal?: boolean }; index?: number }) =>
+                  props.payload?.terminal || props.cx == null || props.cy == null
+                    ? <g key={`sem-${s.key}-${props.index}`} />
+                    : <circle key={`dot-${s.key}-${props.index}`} cx={props.cx} cy={props.cy} r={4} fill={s.color} stroke="var(--surface-1)" strokeWidth={2} />
+                }
                 activeDot={{ r: 6, fill: s.color, stroke: 'var(--surface-1)', strokeWidth: 2 }}
                 isAnimationActive
               />
