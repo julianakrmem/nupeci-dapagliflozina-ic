@@ -11,7 +11,6 @@ const PRESETS: { nome: string; e: Partial<Estado> }[] = [
   { nome: 'Referência', e: {} },
   { nome: 'Idoso internado sem sacubitril', e: { idade: '75+', int_ic_prev: 'sim' } },
   { nome: 'Adulto em uso de sacubitril', e: { sacubitril: 'sim' } },
-  { nome: 'Paciente do Norte', e: { regiao: 'N' } },
 ]
 
 function covsAtivas(e: Estado): string[] {
@@ -88,8 +87,7 @@ export function Perfil({ dados, corte }: { dados: Dados; corte: CorteKey }) {
         </div>
       )}
       <p className="note">
-        Use como sinal para priorizar o contato de acompanhamento, e não como predição individual: com a interrupção bem apurada, há poucos eventos para validar um modelo preditivo
-        (AUC no teste {fmtNum(dados[corte].resumo.pred_auc_teste, 2)}). O produto dos HRs assume efeitos multiplicativos e não tem intervalo de confiança (as covariâncias não estão no JSON).
+        Use como sinal para priorizar o contato de acompanhamento, e não como predição individual: com a interrupção bem apurada, há poucos eventos para estimar e validar um modelo preditivo. O produto dos HRs assume efeitos multiplicativos e não tem intervalo de confiança (as covariâncias não estão no JSON).
         Barras: à direita do centro aumentam o risco, à esquerda reduzem.
       </p>
     </Card>

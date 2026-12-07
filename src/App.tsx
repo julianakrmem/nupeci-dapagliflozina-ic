@@ -10,7 +10,7 @@ import { Geografia } from './components/Geografia'
 import { Forest } from './components/Forest'
 import { Perfil } from './components/Perfil'
 import { PerfilEntrada, Medicamentos, Indicacoes } from './components/PerfilCoorte'
-import { Fluxograma, SemEfeito, Predicao, Definicoes } from './components/Metodo'
+import { Fluxograma, SemEfeito, Definicoes } from './components/Metodo'
 
 const ABAS = [
   { id: 'panorama', nome: 'Panorama' },
@@ -111,10 +111,7 @@ export default function App() {
         {aba === 'metodo' && (
           <>
             <Fluxograma dados={dados} corte={corte} />
-            <div className="grid cols-2">
-              <SemEfeito dados={dados} corte={corte} />
-              <Predicao dados={dados} />
-            </div>
+            <SemEfeito dados={dados} corte={corte} />
             <Definicoes dados={dados} />
           </>
         )}

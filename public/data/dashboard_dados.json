@@ -9,13 +9,13 @@
    "pct_fem": 35.9,
    "seguimento_mediano_meses": 5.0,
    "seguimento_maximo_meses": 9,
-   "persist_3m": 0.96,
-   "persist_6m": 0.945,
-   "persist_9m": 0.945,
-   "pred_auc_teste": 0.572,
-   "pred_brier_teste": 0.0478,
-   "pred_n_teste": 602,
-   "pred_eventos_teste": 26,
+   "persist_3m": 0.949,
+   "persist_6m": 0.851,
+   "persist_9m": null,
+   "pred_auc_teste": null,
+   "pred_brier_teste": null,
+   "pred_n_teste": null,
+   "pred_eventos_teste": null,
    "prevalencia_covariaveis_pct": {
     "dm": 1.4,
     "drc": 1.1,
@@ -53,190 +53,190 @@
    },
    {
     "mes": 3,
-    "persistente_pct": 96.0,
-    "em_risco": 2676
+    "persistente_pct": 94.9,
+    "em_risco": 1913
    },
    {
     "mes": 5,
-    "persistente_pct": 95.5,
-    "em_risco": 2590
+    "persistente_pct": 93.2,
+    "em_risco": 556
    },
    {
     "mes": 6,
-    "persistente_pct": 94.5,
-    "em_risco": 1818
+    "persistente_pct": 85.1,
+    "em_risco": 231
    }
   ],
   "cox_principal": [
    {
     "covariate": "idade60_74",
-    "HR": 1.3739,
-    "IC95_inf": 0.9898,
-    "IC95_sup": 1.907,
-    "p": 0.0576
+    "HR": 1.373,
+    "IC95_inf": 0.989,
+    "IC95_sup": 1.9061,
+    "p": 0.0583
    },
    {
     "covariate": "idade75",
-    "HR": 2.0058,
-    "IC95_inf": 1.2809,
-    "IC95_sup": 3.141,
-    "p": 0.0024
+    "HR": 1.8425,
+    "IC95_inf": 1.1793,
+    "IC95_sup": 2.8787,
+    "p": 0.0073
    },
    {
     "covariate": "fem",
-    "HR": 0.9336,
-    "IC95_inf": 0.679,
-    "IC95_sup": 1.2835,
-    "p": 0.6721
+    "HR": 0.9585,
+    "IC95_inf": 0.6964,
+    "IC95_sup": 1.3192,
+    "p": 0.7948
    },
    {
     "covariate": "reg_N",
-    "HR": 10.6396,
-    "IC95_inf": 5.2629,
-    "IC95_sup": 21.5094,
+    "HR": 8.1853,
+    "IC95_inf": 4.0505,
+    "IC95_sup": 16.5413,
     "p": 0.0
    },
    {
     "covariate": "reg_NE",
-    "HR": 1.2909,
-    "IC95_inf": 0.9018,
-    "IC95_sup": 1.848,
-    "p": 0.1629
+    "HR": 1.1079,
+    "IC95_inf": 0.7724,
+    "IC95_sup": 1.5893,
+    "p": 0.5777
    },
    {
     "covariate": "reg_S",
-    "HR": 1.0534,
-    "IC95_inf": 0.6145,
-    "IC95_sup": 1.8058,
-    "p": 0.85
+    "HR": 0.9423,
+    "IC95_inf": 0.5505,
+    "IC95_sup": 1.6129,
+    "p": 0.8284
    },
    {
     "covariate": "reg_CO",
-    "HR": 0.7575,
-    "IC95_inf": 0.4079,
-    "IC95_sup": 1.4068,
-    "p": 0.3792
+    "HR": 0.8075,
+    "IC95_inf": 0.4328,
+    "IC95_sup": 1.5064,
+    "p": 0.5015
    },
    {
     "covariate": "sacubitril",
-    "HR": 0.7555,
-    "IC95_inf": 0.5535,
-    "IC95_sup": 1.0311,
-    "p": 0.0772
+    "HR": 0.7174,
+    "IC95_inf": 0.5247,
+    "IC95_sup": 0.9808,
+    "p": 0.0374
    },
    {
     "covariate": "int_ic_prev",
-    "HR": 1.8565,
-    "IC95_inf": 1.201,
-    "IC95_sup": 2.8699,
-    "p": 0.0054
+    "HR": 1.9439,
+    "IC95_inf": 1.2569,
+    "IC95_sup": 3.0063,
+    "p": 0.0028
    },
    {
     "covariate": "isquemica",
-    "HR": 0.951,
-    "IC95_inf": 0.6694,
-    "IC95_sup": 1.3509,
-    "p": 0.7789
+    "HR": 0.9499,
+    "IC95_inf": 0.6685,
+    "IC95_sup": 1.3496,
+    "p": 0.7741
    }
   ],
   "cox_todas": [
    {
     "covariate": "idade60_74",
-    "HR": 1.3843,
-    "IC95_inf": 0.9973,
-    "IC95_sup": 1.9216,
-    "p": 0.0519
+    "HR": 1.3836,
+    "IC95_inf": 0.9961,
+    "IC95_sup": 1.9218,
+    "p": 0.0528
    },
    {
     "covariate": "idade75",
-    "HR": 2.0184,
-    "IC95_inf": 1.2878,
-    "IC95_sup": 3.1635,
-    "p": 0.0022
+    "HR": 1.8443,
+    "IC95_inf": 1.1792,
+    "IC95_sup": 2.8847,
+    "p": 0.0073
    },
    {
     "covariate": "fem",
-    "HR": 0.9363,
-    "IC95_inf": 0.6809,
-    "IC95_sup": 1.2876,
-    "p": 0.6857
+    "HR": 0.9595,
+    "IC95_inf": 0.6969,
+    "IC95_sup": 1.3211,
+    "p": 0.8001
    },
    {
     "covariate": "dm",
-    "HR": 1.5524,
-    "IC95_inf": 0.5699,
-    "IC95_sup": 4.2288,
-    "p": 0.3897
+    "HR": 1.2262,
+    "IC95_inf": 0.4452,
+    "IC95_sup": 3.3775,
+    "p": 0.6932
    },
    {
     "covariate": "drc",
-    "HR": 1.1026,
-    "IC95_inf": 0.2969,
-    "IC95_sup": 4.0949,
-    "p": 0.8841
+    "HR": 1.0432,
+    "IC95_inf": 0.2818,
+    "IC95_sup": 3.8617,
+    "p": 0.9495
    },
    {
     "covariate": "fa",
-    "HR": 0.5079,
-    "IC95_inf": 0.1142,
-    "IC95_sup": 2.2598,
-    "p": 0.3738
+    "HR": 0.5816,
+    "IC95_inf": 0.1273,
+    "IC95_sup": 2.6574,
+    "p": 0.4845
    },
    {
     "covariate": "isquemica",
-    "HR": 0.9249,
-    "IC95_inf": 0.6496,
-    "IC95_sup": 1.3168,
-    "p": 0.6648
+    "HR": 0.9226,
+    "IC95_inf": 0.6473,
+    "IC95_sup": 1.3151,
+    "p": 0.6561
    },
    {
     "covariate": "hipertensao",
-    "HR": 1.491,
-    "IC95_inf": 0.792,
-    "IC95_sup": 2.8072,
-    "p": 0.2159
+    "HR": 1.4752,
+    "IC95_inf": 0.7782,
+    "IC95_sup": 2.7965,
+    "p": 0.2335
    },
    {
     "covariate": "sacubitril",
-    "HR": 0.7486,
-    "IC95_inf": 0.5482,
-    "IC95_sup": 1.0224,
-    "p": 0.0686
+    "HR": 0.7096,
+    "IC95_inf": 0.5187,
+    "IC95_sup": 0.9708,
+    "p": 0.0319
    },
    {
     "covariate": "int_ic_prev",
-    "HR": 1.8659,
-    "IC95_inf": 1.2064,
-    "IC95_sup": 2.8859,
-    "p": 0.0051
+    "HR": 1.9423,
+    "IC95_inf": 1.2544,
+    "IC95_sup": 3.0074,
+    "p": 0.0029
    },
    {
     "covariate": "reg_N",
-    "HR": 10.2237,
-    "IC95_inf": 5.017,
-    "IC95_sup": 20.8337,
+    "HR": 7.8065,
+    "IC95_inf": 3.799,
+    "IC95_sup": 16.0416,
     "p": 0.0
    },
    {
     "covariate": "reg_NE",
-    "HR": 1.3044,
-    "IC95_inf": 0.91,
-    "IC95_sup": 1.8698,
-    "p": 0.1481
+    "HR": 1.1247,
+    "IC95_inf": 0.7829,
+    "IC95_sup": 1.6158,
+    "p": 0.5249
    },
    {
     "covariate": "reg_S",
-    "HR": 1.0659,
-    "IC95_inf": 0.621,
-    "IC95_sup": 1.8298,
-    "p": 0.8168
+    "HR": 0.9541,
+    "IC95_inf": 0.5563,
+    "IC95_sup": 1.6362,
+    "p": 0.8645
    },
    {
     "covariate": "reg_CO",
-    "HR": 0.7582,
-    "IC95_inf": 0.4082,
-    "IC95_sup": 1.4084,
-    "p": 0.381
+    "HR": 0.8123,
+    "IC95_inf": 0.4351,
+    "IC95_sup": 1.5165,
+    "p": 0.514
    }
   ],
   "por_regiao": [
@@ -456,11 +456,11 @@
    {
     "regiao": "S",
     "uf_residencia": "RS",
-    "n": 235.0,
-    "interromperam": 13.0,
-    "seguimento_mediano": 5.0,
-    "persistiram": 222.0,
-    "pct_interrup": 5.5
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
    },
    {
     "regiao": "S",
@@ -518,13 +518,13 @@
    "pct_fem": 36.4,
    "seguimento_mediano_meses": 6.0,
    "seguimento_maximo_meses": 11,
-   "persist_3m": 0.953,
-   "persist_6m": 0.887,
-   "persist_9m": 0.883,
-   "pred_auc_teste": 0.601,
-   "pred_brier_teste": 0.0622,
-   "pred_n_teste": 767,
-   "pred_eventos_teste": 37,
+   "persist_3m": 0.946,
+   "persist_6m": 0.762,
+   "persist_9m": 0.72,
+   "pred_auc_teste": null,
+   "pred_brier_teste": null,
+   "pred_n_teste": null,
+   "pred_eventos_teste": null,
    "prevalencia_covariaveis_pct": {
     "dm": 1.4,
     "drc": 1.1,
@@ -562,195 +562,195 @@
    },
    {
     "mes": 3,
-    "persistente_pct": 95.3,
-    "em_risco": 4348
+    "persistente_pct": 94.6,
+    "em_risco": 3539
    },
    {
     "mes": 4,
-    "persistente_pct": 95.0,
-    "em_risco": 4200
+    "persistente_pct": 94.1,
+    "em_risco": 2578
    },
    {
     "mes": 5,
-    "persistente_pct": 94.3,
-    "em_risco": 4178
+    "persistente_pct": 92.4,
+    "em_risco": 1826
    },
    {
     "mes": 6,
-    "persistente_pct": 88.7,
-    "em_risco": 3333
+    "persistente_pct": 76.2,
+    "em_risco": 1120
    }
   ],
   "cox_principal": [
    {
     "covariate": "idade60_74",
-    "HR": 1.516,
-    "IC95_inf": 1.2508,
-    "IC95_sup": 1.8374,
-    "p": 0.0
+    "HR": 1.4016,
+    "IC95_inf": 1.156,
+    "IC95_sup": 1.6993,
+    "p": 0.0006
    },
    {
     "covariate": "idade75",
-    "HR": 2.7319,
-    "IC95_inf": 2.116,
-    "IC95_sup": 3.5271,
+    "HR": 2.1964,
+    "IC95_inf": 1.7017,
+    "IC95_sup": 2.835,
     "p": 0.0
    },
    {
     "covariate": "fem",
-    "HR": 0.9283,
-    "IC95_inf": 0.772,
-    "IC95_sup": 1.1162,
-    "p": 0.4288
+    "HR": 0.9359,
+    "IC95_inf": 0.7781,
+    "IC95_sup": 1.1259,
+    "p": 0.4825
    },
    {
     "covariate": "reg_N",
-    "HR": 7.0259,
-    "IC95_inf": 4.4799,
-    "IC95_sup": 11.0191,
+    "HR": 6.9694,
+    "IC95_inf": 4.4377,
+    "IC95_sup": 10.9456,
     "p": 0.0
    },
    {
     "covariate": "reg_NE",
-    "HR": 1.1161,
-    "IC95_inf": 0.8958,
-    "IC95_sup": 1.3906,
-    "p": 0.3274
+    "HR": 0.9142,
+    "IC95_inf": 0.7333,
+    "IC95_sup": 1.1397,
+    "p": 0.4252
    },
    {
     "covariate": "reg_S",
-    "HR": 0.9356,
-    "IC95_inf": 0.6725,
-    "IC95_sup": 1.3016,
-    "p": 0.6928
+    "HR": 0.9643,
+    "IC95_inf": 0.6926,
+    "IC95_sup": 1.3425,
+    "p": 0.8295
    },
    {
     "covariate": "reg_CO",
-    "HR": 1.1554,
-    "IC95_inf": 0.8584,
-    "IC95_sup": 1.5551,
-    "p": 0.3408
+    "HR": 1.3072,
+    "IC95_inf": 0.9693,
+    "IC95_sup": 1.763,
+    "p": 0.0792
    },
    {
     "covariate": "sacubitril",
-    "HR": 0.7578,
-    "IC95_inf": 0.6328,
-    "IC95_sup": 0.9075,
-    "p": 0.0026
+    "HR": 0.6688,
+    "IC95_inf": 0.5578,
+    "IC95_sup": 0.8019,
+    "p": 0.0
    },
    {
     "covariate": "int_ic_prev",
-    "HR": 1.3121,
-    "IC95_inf": 0.9908,
-    "IC95_sup": 1.7377,
-    "p": 0.058
+    "HR": 1.3815,
+    "IC95_inf": 1.0425,
+    "IC95_sup": 1.8307,
+    "p": 0.0245
    },
    {
     "covariate": "isquemica",
-    "HR": 0.8908,
-    "IC95_inf": 0.7262,
-    "IC95_sup": 1.0927,
-    "p": 0.2671
+    "HR": 0.89,
+    "IC95_inf": 0.7257,
+    "IC95_sup": 1.0916,
+    "p": 0.2634
    }
   ],
   "cox_todas": [
    {
     "covariate": "idade60_74",
-    "HR": 1.5103,
-    "IC95_inf": 1.246,
-    "IC95_sup": 1.8308,
-    "p": 0.0
+    "HR": 1.4005,
+    "IC95_inf": 1.155,
+    "IC95_sup": 1.6981,
+    "p": 0.0006
    },
    {
     "covariate": "idade75",
-    "HR": 2.7231,
-    "IC95_inf": 2.1086,
-    "IC95_sup": 3.5167,
+    "HR": 2.1809,
+    "IC95_inf": 1.6889,
+    "IC95_sup": 2.8162,
     "p": 0.0
    },
    {
     "covariate": "fem",
-    "HR": 0.9328,
-    "IC95_inf": 0.7756,
-    "IC95_sup": 1.1218,
-    "p": 0.46
+    "HR": 0.9378,
+    "IC95_inf": 0.7795,
+    "IC95_sup": 1.1282,
+    "p": 0.496
    },
    {
     "covariate": "dm",
-    "HR": 0.783,
-    "IC95_inf": 0.3423,
-    "IC95_sup": 1.7908,
-    "p": 0.5622
+    "HR": 0.6284,
+    "IC95_inf": 0.2749,
+    "IC95_sup": 1.4362,
+    "p": 0.2706
    },
    {
     "covariate": "drc",
-    "HR": 1.6445,
-    "IC95_inf": 0.8244,
-    "IC95_sup": 3.2804,
-    "p": 0.158
+    "HR": 1.4927,
+    "IC95_inf": 0.7487,
+    "IC95_sup": 2.9761,
+    "p": 0.2551
    },
    {
     "covariate": "fa",
-    "HR": 1.1879,
-    "IC95_inf": 0.6451,
-    "IC95_sup": 2.1874,
-    "p": 0.5805
+    "HR": 1.4356,
+    "IC95_inf": 0.7769,
+    "IC95_sup": 2.6527,
+    "p": 0.2485
    },
    {
     "covariate": "isquemica",
-    "HR": 0.8872,
-    "IC95_inf": 0.723,
-    "IC95_sup": 1.0886,
-    "p": 0.2517
+    "HR": 0.8861,
+    "IC95_inf": 0.722,
+    "IC95_sup": 1.0876,
+    "p": 0.2475
    },
    {
     "covariate": "hipertensao",
-    "HR": 1.2409,
-    "IC95_inf": 0.8479,
-    "IC95_sup": 1.8161,
-    "p": 0.2665
+    "HR": 1.3131,
+    "IC95_inf": 0.8942,
+    "IC95_sup": 1.9282,
+    "p": 0.1647
    },
    {
     "covariate": "sacubitril",
-    "HR": 0.7584,
-    "IC95_inf": 0.6331,
-    "IC95_sup": 0.9083,
-    "p": 0.0027
+    "HR": 0.668,
+    "IC95_inf": 0.557,
+    "IC95_sup": 0.8011,
+    "p": 0.0
    },
    {
     "covariate": "int_ic_prev",
-    "HR": 1.3034,
-    "IC95_inf": 0.9839,
-    "IC95_sup": 1.7267,
-    "p": 0.0648
+    "HR": 1.3607,
+    "IC95_inf": 1.026,
+    "IC95_sup": 1.8045,
+    "p": 0.0325
    },
    {
     "covariate": "reg_N",
-    "HR": 7.1242,
-    "IC95_inf": 4.5389,
-    "IC95_sup": 11.182,
+    "HR": 7.1969,
+    "IC95_inf": 4.5717,
+    "IC95_sup": 11.3295,
     "p": 0.0
    },
    {
     "covariate": "reg_NE",
-    "HR": 1.1255,
-    "IC95_inf": 0.9025,
-    "IC95_sup": 1.4035,
-    "p": 0.294
+    "HR": 0.9232,
+    "IC95_inf": 0.7397,
+    "IC95_sup": 1.1521,
+    "p": 0.4794
    },
    {
     "covariate": "reg_S",
-    "HR": 0.9341,
-    "IC95_inf": 0.671,
-    "IC95_sup": 1.3003,
-    "p": 0.6863
+    "HR": 0.9653,
+    "IC95_inf": 0.6926,
+    "IC95_sup": 1.3454,
+    "p": 0.8349
    },
    {
     "covariate": "reg_CO",
-    "HR": 1.1553,
-    "IC95_inf": 0.858,
-    "IC95_sup": 1.5556,
-    "p": 0.3415
+    "HR": 1.3178,
+    "IC95_inf": 0.9762,
+    "IC95_sup": 1.7789,
+    "p": 0.0715
    }
   ],
   "por_regiao": [
@@ -817,20 +817,20 @@
    {
     "regiao": "CO",
     "uf_residencia": "MS",
-    "n": 171.0,
-    "interromperam": 12.0,
-    "seguimento_mediano": 6.0,
-    "persistiram": 159.0,
-    "pct_interrup": 7.0
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
    },
    {
     "regiao": "CO",
     "uf_residencia": "MT",
-    "n": 141.0,
-    "interromperam": 27.0,
-    "seguimento_mediano": 6.0,
-    "persistiram": 114.0,
-    "pct_interrup": 19.1
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
    },
    {
     "regiao": "N",
@@ -979,11 +979,11 @@
    {
     "regiao": "S",
     "uf_residencia": "RS",
-    "n": 347.0,
-    "interromperam": 35.0,
-    "seguimento_mediano": 6.0,
-    "persistiram": 312.0,
-    "pct_interrup": 10.1
+    "n": null,
+    "interromperam": null,
+    "seguimento_mediano": null,
+    "persistiram": null,
+    "pct_interrup": null
    },
    {
     "regiao": "S",
