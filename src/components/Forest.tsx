@@ -137,7 +137,7 @@ export function Forest({ dados, corte }: { dados: Dados; corte: CorteKey }) {
       </div>
       <p className="note">
         Uso de sacubitril/valsartana provavelmente marca vínculo com o cuidado especializado, e não um efeito do remédio.
-        A região Norte tem poucos pacientes: ver o alerta no Panorama. Linhas destacadas referem-se ao corte selecionado.
+        A região Norte tem poucos pacientes: ver o alerta nos Resultados. Linhas destacadas referem-se ao corte selecionado.
       </p>
     </Card>
   )
