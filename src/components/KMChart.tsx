@@ -27,10 +27,10 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
 
   return (
     <Card
-      title="Persistência no tratamento"
+      title="Persistência na dispensação — que não é o mesmo que adesão"
       sub={
         <>
-          Proporção que segue retirando dapagliflozina pelo Componente Especializado (
+          Proporção que segue <strong>retirando</strong> dapagliflozina pelo Componente Especializado (
           <Termo explica="Método que estima a proporção livre do evento ao longo do tempo, aproveitando também quem foi acompanhado por pouco tempo.">Kaplan-Meier</Termo>
           ; interrupção = 3 meses seguidos sem retirada). Passe o mouse para ver os pacientes em risco.
         </>
@@ -98,6 +98,13 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
           {corte === 'principal' ? ' principal' : ' de sensibilidade'} são calculados com {fmtInt(km6.em_risco)} pacientes ainda em risco
           naquele mês — contra {fmtInt(dados[corte].resumo.n_coorte)} no início. A coorte é recente, então a curva fica cada vez mais
           incerta à direita, e os dados agregados não trazem o intervalo de confiança da estimativa.
+        </p>
+      )}
+      {km6 && (
+        <p className="prose" style={{ marginTop: 10 }}>
+          <strong>Persistência não é adesão.</strong> O que a curva mede é a retirada do medicamento na farmácia do Componente
+          Especializado. Não há como saber se o paciente tomou o comprimido, e dispensações pela Farmácia Popular ou compra no
+          varejo não aparecem aqui — parte das interrupções pode ser troca de canal, e não abandono do tratamento.
         </p>
       )}
       <p className="note">
