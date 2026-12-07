@@ -119,7 +119,12 @@ export default function App() {
 
       <footer>
         <div className="wrap">
-          {dados.aviso} Análise local da equipe NUPECI. Todos os números deste site vêm de <code>data/dashboard_dados.json</code>.
+          <p className="atribuicao">
+            Dados: Nexus Cardiometabólico — Study a thon Dasa Brasil 2026, Precision Data, versão 2026.11, sob Termos de Uso de Dados v1.0
+          </p>
+          <p className="rodape-nota">
+            {dados.aviso} Análise local da equipe NUPECI. Todos os números deste site vêm de <code>data/dashboard_dados.json</code>.
+          </p>
         </div>
       </footer>
     </>

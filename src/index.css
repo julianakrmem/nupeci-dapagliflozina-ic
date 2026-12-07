@@ -243,6 +243,9 @@ input[type='search'], select {
 .stat .value { font-size: 22px; font-weight: 650; }
 
 footer { color: var(--text-secondary); font-size: 12.5px; padding: 24px 0 40px; border-top: 1px solid var(--border); }
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
+.atribuicao { color: var(--text-primary); }
 .btn {
   display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--border); background: var(--surface-1);
   border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; text-decoration: none; color: var(--text-primary);

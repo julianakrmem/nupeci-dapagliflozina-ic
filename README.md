@@ -25,4 +25,11 @@ sem configuração extra.
 
 - `src/components/` — um componente por bloco do dashboard
 - `src/labels.ts` — nomes de UFs, regiões, covariáveis e a grade do mapa
-- `legado/` — HTML original e cópia do JSON
+
+## Atribuição dos dados
+
+Dados: Nexus Cardiometabólico — Study a thon Dasa Brasil 2026, Precision Data, versão 2026.11,
+sob Termos de Uso de Dados v1.0
+
+A análise é feita localmente; o repositório guarda apenas resultados agregados, com células
+menores que 10 suprimidas. Nenhum dado individual é publicado aqui.
