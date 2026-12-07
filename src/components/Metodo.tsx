@@ -3,7 +3,7 @@ import type { Dados, CorteKey } from '../types'
 import { fmtInt, fmtNum, fmtPct, fmtMesLongo } from '../format'
 import { DATA_URL } from '../data'
 import { CORTE_NOME, REGIOES } from '../labels'
-import { Card, Seg } from './ui'
+import { AlertIcon, Card, Seg } from './ui'
 
 export function Fluxograma({ dados, corte }: { dados: Dados; corte: CorteKey }) {
   const [c, setC] = useState<CorteKey>(corte)
@@ -122,6 +122,78 @@ export function Populacao({ dados, corte }: { dados: Dados; corte: CorteKey }) {
         o que seleciona quem chega a essa porta. Por isso os achados valem para a população em cuidado especializado,
         e não para toda a IC no SUS. As comorbidades registradas estão muito abaixo do esperado na IC porque a base enxerga
         só o que passa pelo SIA/SIH — não a atenção básica.
+      </p>
+    </Card>
+  )
+}
+
+export function Comorbidades({ dados, corte }: { dados: Dados; corte: CorteKey }) {
+  const c = dados[corte]
+  const prev = c.resumo.prevalencia_covariaveis_pct
+  const linha = (cov: string) => c.cox_todas.find((x) => x.covariate === cov)
+  const pctOu = (v: number | string | undefined) => (typeof v === 'number' ? fmtPct(v) : String(v ?? '—'))
+  const drc = linha('drc')
+  const drcPct = prev.drc
+  const nAprox = typeof drcPct === 'number' ? Math.round((drcPct / 100) * c.resumo.n_coorte) : null
+  const itens = [
+    { cov: 'drc', nome: 'Doença renal crônica', esperado: '30% a 60%' },
+    { cov: 'dm', nome: 'Diabetes', esperado: '30% a 45%' },
+    { cov: 'hipertensao', nome: 'Hipertensão', esperado: 'acima de 60%' },
+    { cov: 'fa', nome: 'Fibrilação atrial', esperado: '20% a 40%' },
+  ]
+  return (
+    <Card
+      title="Comorbidades: o que esta base consegue e não consegue responder"
+      sub={`Modelo de Cox com todas as covariáveis, corte ${CORTE_NOME[corte].toLowerCase()} (até ${fmtMesLongo(c.fim_dos_dados)}). Compara a prevalência que a base registra com a descrita na literatura para populações com IC.`}
+    >
+      {drc && (
+        <div className="alert" style={{ marginBottom: 14 }}>
+          <AlertIcon />
+          <div>
+            <strong>Doença renal crônica e interrupção: a base não responde</strong>
+            O modelo devolve HR {fmtNum(drc.HR, 2)} (IC 95% {fmtNum(drc.IC95_inf, 2)}–{fmtNum(drc.IC95_sup, 2)}; p = {fmtNum(drc.p, 2)}).
+            O intervalo vai de uma redução grande do risco a um aumento de várias vezes: não exclui nada clinicamente relevante.
+            A razão é a captação — a base registra DRC em {pctOu(drcPct)} da coorte{nAprox ? `, cerca de ${fmtInt(nAprox)} pacientes` : ''},
+            quando a literatura descreve a comorbidade em 30% a 60% de quem tem IC. Um resultado sem associação aqui significa ausência de
+            informação, não ausência de efeito.
+          </div>
+        </div>
+      )}
+
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Comorbidade</th><th className="num">Registrada na base</th><th className="num">Esperado na IC</th><th className="num">HR (IC 95%)</th><th className="num">p</th></tr>
+          </thead>
+          <tbody>
+            {itens.map((it) => {
+              const r = linha(it.cov)
+              return (
+                <tr key={it.cov}>
+                  <td>{it.nome}</td>
+                  <td className="num">{pctOu(prev[it.cov])}</td>
+                  <td className="num" style={{ color: 'var(--text-secondary)' }}>{it.esperado}</td>
+                  <td className="num">{r ? `${fmtNum(r.HR, 2)} (${fmtNum(r.IC95_inf, 2)}–${fmtNum(r.IC95_sup, 2)})` : '—'}</td>
+                  <td className="num">{r ? fmtNum(r.p, 2) : '—'}</td>
+                </tr>
+              )
+            })}
+            <tr>
+              <td>Diálise</td>
+              <td className="num sup">suprimido</td>
+              <td className="num" style={{ color: 'var(--text-secondary)' }}>—</td>
+              <td className="num sup" colSpan={2}>menos de 10 pacientes; não entra em modelo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p className="prose" style={{ marginTop: 14 }}>
+        O SIA/SIH enxerga o que passa pelo cuidado especializado e pelo hospital. Diagnósticos manejados na atenção básica — e a DRC em
+        estágio inicial é um deles — quase não deixam registro. Por isso estas quatro covariáveis ficaram fora do modelo principal e
+        aparecem só aqui: os HRs dos fatores que a base capta bem (idade, internação prévia, sacubitril/valsartana, região) praticamente
+        não mudam com ou sem elas. Responder à pergunta da DRC exigiria ligação com exames de função renal ou com as APAC de terapia
+        renal substitutiva, e uma base que alcance a atenção primária.
       </p>
     </Card>
   )

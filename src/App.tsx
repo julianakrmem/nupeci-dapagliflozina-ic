@@ -10,7 +10,7 @@ import { Geografia } from './components/Geografia'
 import { Forest } from './components/Forest'
 import { Perfil } from './components/Perfil'
 import { PerfilEntrada, Medicamentos, Indicacoes } from './components/PerfilCoorte'
-import { Fluxograma, Populacao, SemEfeito, Definicoes } from './components/Metodo'
+import { Fluxograma, Populacao, Comorbidades, SemEfeito, Definicoes } from './components/Metodo'
 
 const ABAS = [
   { id: 'metodo', nome: 'Método' },
@@ -106,6 +106,7 @@ export default function App() {
           <>
             <Perfil dados={dados} corte={corte} />
             <Forest dados={dados} corte={corte} />
+            <Comorbidades dados={dados} corte={corte} />
           </>
         )}
         {aba === 'perfil' && (
