@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from 'recharts'
 import type { Dados, CorteKey } from '../types'
 import { fmtInt, fmtPct, fmtMesLongo } from '../format'
-import { Card, Seg, TT } from './ui'
+import { Card, Seg, TT, Termo } from './ui'
 
 export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
   const [zoom, setZoom] = useState<'zoom' | 'full'>('zoom')
   const [mostrar, setMostrar] = useState<'ambos' | 'atual'>('ambos')
+  const km6 = dados[corte].persistencia_km.find((x) => x.mes === 6)
 
   const data = useMemo(() => {
     const meses = new Set<number>()
@@ -27,7 +28,13 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
   return (
     <Card
       title="Persistência no tratamento"
-      sub="Proporção que segue retirando dapagliflozina pelo Componente Especializado (Kaplan-Meier; interrupção = 3 meses seguidos sem retirada). Passe o mouse para ver os pacientes em risco."
+      sub={
+        <>
+          Proporção que segue retirando dapagliflozina pelo Componente Especializado (
+          <Termo explica="Método que estima a proporção livre do evento ao longo do tempo, aproveitando também quem foi acompanhado por pouco tempo.">Kaplan-Meier</Termo>
+          ; interrupção = 3 meses seguidos sem retirada). Passe o mouse para ver os pacientes em risco.
+        </>
+      }
       controls={
         <>
           <Seg value={mostrar} onChange={setMostrar} label="Curvas" options={[{ value: 'ambos', label: 'Os dois cortes' }, { value: 'atual', label: 'Só o selecionado' }]} />
@@ -85,8 +92,18 @@ export function KMChart({ dados, corte }: { dados: Dados; corte: CorteKey }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
+      {km6 && (
+        <p className="prose" style={{ marginTop: 12 }}>
+          <strong>A estimativa de 6 meses se apoia em poucos pacientes.</strong> Os {fmtPct((km6.persistente_pct))} aos 6 meses no corte
+          {corte === 'principal' ? ' principal' : ' de sensibilidade'} são calculados com {fmtInt(km6.em_risco)} pacientes ainda em risco
+          naquele mês — contra {fmtInt(dados[corte].resumo.n_coorte)} no início. A coorte é recente, então a curva fica cada vez mais
+          incerta à direita, e os dados agregados não trazem o intervalo de confiança da estimativa.
+        </p>
+      )}
       <p className="note">
-        Quem não interrompeu é censurado 3 meses antes do fim dos dados, último ponto em que uma interrupção ainda podia ser vista.
+        Quem não interrompeu é{' '}
+        <Termo explica="Sair do acompanhamento sem ter interrompido: o paciente entra no cálculo até o ponto em que foi observado e sai depois dele.">censurado</Termo>{' '}
+        3 meses antes do fim dos dados, último ponto em que uma interrupção ainda podia ser vista.
         A queda maior no corte até 10/2025 é compatível com meses finais incompletos, que criam interrupções falsas — por isso o corte principal termina em 08/2025.
         {zoom === 'zoom' && ' Eixo vertical ampliado (começa em 80%).'}
       </p>

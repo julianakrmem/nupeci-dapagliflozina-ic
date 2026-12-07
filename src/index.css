@@ -263,3 +263,24 @@ footer p:last-child { margin-bottom: 0; }
 table.mini { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 table.mini td { padding: 5px 0; border-bottom: 1px solid var(--border); }
 table.mini tr:last-child td { border-bottom: 0; }
+
+.termo {
+  text-decoration: underline dotted var(--axis);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.termo:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 2px; }
+.picot { width: 100%; border-collapse: collapse; font-size: 14px; }
+.picot td { padding: 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.picot tr:last-child td { border-bottom: 0; }
+.picot td.letra {
+  width: 148px; padding-right: 14px; color: var(--text-secondary);
+  font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; font-weight: 650;
+}
+.highlights { font-size: 14.5px; max-width: 860px; margin: 0; padding-left: 0; list-style: none; }
+.highlights li { padding-left: 22px; position: relative; }
+.highlights li + li { margin-top: 10px; }
+.highlights li::before {
+  content: ''; position: absolute; left: 0; top: 7px;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--series-1);
+}

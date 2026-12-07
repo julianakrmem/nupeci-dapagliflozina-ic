@@ -56,3 +56,8 @@ export function TT({ title, rows }: { title: ReactNode; rows: { k: ReactNode; v:
     </div>
   )
 }
+
+/** Termo técnico com explicação curta no hover e no foco. */
+export function Termo({ children, explica }: { children: ReactNode; explica: string }) {
+  return <abbr className="termo" title={explica} tabIndex={0}>{children}</abbr>
+}

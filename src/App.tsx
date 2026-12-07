@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useDados } from './data'
 import type { CorteKey } from './types'
-import { fmtInt, fmtMesLongo, fmtNum, fmtPct } from './format'
+import { fmtInt, fmtMesLongo } from './format'
 import { Seg } from './components/ui'
 import { Kpis } from './components/Kpis'
 import { KMChart } from './components/KMChart'
@@ -11,18 +11,21 @@ import { Forest } from './components/Forest'
 import { Perfil } from './components/Perfil'
 import { PerfilEntrada, Medicamentos, Indicacoes } from './components/PerfilCoorte'
 import { Fluxograma, Populacao, Comorbidades, SemEfeito, Definicoes } from './components/Metodo'
+import { VisaoGeral, Conclusoes } from './components/VisaoGeral'
 
 const ABAS = [
+  { id: 'visao', nome: 'Visão geral' },
   { id: 'metodo', nome: 'Método' },
   { id: 'panorama', nome: 'Resultados' },
   { id: 'risco', nome: 'Risco de interromper' },
   { id: 'perfil', nome: 'Perfil e medicamentos' },
+  { id: 'conclusoes', nome: 'Conclusões' },
 ] as const
 type Aba = (typeof ABAS)[number]['id']
 
 const abaDoHash = (): Aba => {
   const h = window.location.hash.replace('#', '')
-  return (ABAS.find((a) => a.id === h)?.id ?? 'metodo') as Aba
+  return (ABAS.find((a) => a.id === h)?.id ?? 'visao') as Aba
 }
 
 export default function App() {
@@ -51,9 +54,6 @@ export default function App() {
   if (!dados) return <div className="wrap" style={{ padding: 40, color: 'var(--text-secondary)' }}>Carregando dados…</div>
 
   const p = dados.principal
-  const anoCtx = Math.max(...dados.dapa_pacientes_ano_indicacao.map((d) => d.ano))
-  const nPorInd = (ind: string) => dados.dapa_pacientes_ano_indicacao.find((d) => d.ano === anoCtx && d.ind === ind)?.n ?? null
-  const hrNorte = p.cox_principal.find((c) => c.covariate === 'reg_N')?.HR ?? null
   return (
     <>
       <header className="hero-head">
@@ -61,12 +61,8 @@ export default function App() {
           <div className="eyebrow">NUPECI · Study-a-thon RWE Brasil 2026</div>
           <h1>Prescrever é só o começo: quem continua recebendo dapagliflozina para insuficiência cardíaca no SUS</h1>
           <p className="lede">
-            No SUS, a dapagliflozina é sobretudo um medicamento para diabetes: em {anoCtx}, {fmtInt(nPorInd('E11'))} pessoas a receberam por diabetes,
-            contra {fmtInt(nPorInd('I50'))} por insuficiência cardíaca — indicação que só passou a ser dispensada de fato a partir de 11/2024.
-            Entre os {fmtInt(p.resumo.n_coorte)} adultos que iniciaram por IC (CID I50) pelo Componente Especializado, {fmtPct(p.resumo.persist_6m * 100)} seguem recebendo em 6 meses.
-            Interrompem mais os idosos com 75 anos ou mais e quem foi internado por IC no ano anterior — mas a maior diferença é regional:
-            no Norte, o risco de interromper é {fmtNum(hrNorte, 1)} vezes o do Sudeste.
-            Coorte Nexus Cardiometabólico (SIA/SIH-SUS), seguida até {fmtMesLongo(p.fim_dos_dados)}.
+            Coorte de {fmtInt(p.resumo.n_coorte)} adultos que iniciaram dapagliflozina por IC (CID I50) pelo Componente Especializado,
+            no Nexus Cardiometabólico (SIA/SIH-SUS), seguida até {fmtMesLongo(p.fim_dos_dados)}.
           </p>
         </div>
       </header>
@@ -109,12 +105,14 @@ export default function App() {
             <Comorbidades dados={dados} corte={corte} />
           </>
         )}
+        {aba === 'conclusoes' && <Conclusoes dados={dados} corte={corte} />}
         {aba === 'perfil' && (
           <>
             <PerfilEntrada dados={dados} />
             <Medicamentos dados={dados} />
           </>
         )}
+        {aba === 'visao' && <VisaoGeral dados={dados} corte={corte} />}
         {aba === 'metodo' && (
           <>
             <Fluxograma dados={dados} corte={corte} />

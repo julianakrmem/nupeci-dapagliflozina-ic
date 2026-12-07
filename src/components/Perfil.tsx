@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Dados, CorteKey } from '../types'
 import { fmtNum, fmtMesLongo } from '../format'
 import { COVARIAVEIS, CORTE_NOME, REGIOES, UF_GRID, UF_NOME, UF_REGIAO } from '../labels'
-import { AlertIcon, Card, Seg } from './ui'
+import { AlertIcon, Card, Seg, Termo } from './ui'
 
 type Estado = { idade: '18-59' | '60-74' | '75+'; sexo: 'M' | 'F'; regiao: 'SE' | 'N' | 'NE' | 'S' | 'CO'; sacubitril: 'nao' | 'sim'; int_ic_prev: 'nao' | 'sim'; isquemica: 'nao' | 'sim' }
 const REF: Estado = { idade: '18-59', sexo: 'M', regiao: 'SE', sacubitril: 'nao', int_ic_prev: 'nao', isquemica: 'nao' }
@@ -64,7 +64,10 @@ export function Perfil({ dados, corte }: { dados: Dados; corte: CorteKey }) {
           </div>
         </div>
         <div>
-          <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Risco relativo de interromper</div>
+          <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+            <Termo explica="Hazard ratio: quantas vezes maior é o risco instantâneo de interromper em relação ao perfil de referência (18 a 59 anos, masculino, Sudeste, sem internação prévia, sem sacubitril/valsartana, sem doença isquêmica).">HR</Termo>{' '}
+            estimado em relação ao perfil de referência
+          </div>
           <div className="result-big">× {fmtNum(hr, 1)}</div>
           <div style={{ fontSize: 14, fontWeight: 600, marginTop: 6 }}>{nivel}</div>
           <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', marginTop: 2 }}>
@@ -87,7 +90,10 @@ export function Perfil({ dados, corte }: { dados: Dados; corte: CorteKey }) {
         </div>
       )}
       <p className="note">
-        Use como sinal para priorizar o contato de acompanhamento, e não como predição individual: com a interrupção bem apurada, há poucos eventos para estimar e validar um modelo preditivo. O produto dos HRs assume efeitos multiplicativos e não tem intervalo de confiança (as covariâncias não estão no JSON).
+        <strong>Ferramenta exploratória, sem validação para uso clínico individual.</strong> O valor acima é o produto dos HRs do modelo de Cox:
+        descreve o risco médio de um perfil dentro desta coorte, não prevê o que acontecerá com um paciente. Serve para priorizar o contato de
+        acompanhamento. O produto assume efeitos multiplicativos e não tem intervalo de confiança (as covariâncias não estão no JSON), e há poucos
+        eventos para estimar e validar um modelo preditivo.
         Barras: à direita do centro aumentam o risco, à esquerda reduzem.
       </p>
     </Card>

@@ -178,7 +178,7 @@ export function Geografia({ dados, corte }: { dados: Dados; corte: CorteKey }) {
         </Card>
 
         <Card
-          title="Interrupção por região"
+          title="A diferença regional supera qualquer característica do paciente"
           sub="% que interrompeu (3 meses seguidos sem retirada). Clique numa região para filtrar o mapa e a tabela."
         >
           <div className="legend" style={{ marginBottom: 6 }}>

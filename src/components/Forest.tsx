@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Dados, Cox, CorteKey } from '../types'
 import { fmtNum, fmtP } from '../format'
 import { COVARIAVEIS, ORDEM_GRUPOS } from '../labels'
-import { Card, Seg, TT } from './ui'
+import { Card, Seg, TT, Termo } from './ui'
 
 const TICKS = [0.1, 0.25, 0.5, 1, 2, 4, 10, 25]
 
@@ -51,8 +51,16 @@ export function Forest({ dados, corte }: { dados: Dados; corte: CorteKey }) {
 
   return (
     <Card
-      title="Quem interrompe mais"
-      sub="Hazard ratio de interromper (Cox, IC 95%, escala logarítmica). À direita de 1 = interrompe mais que a referência. Referência: 18–59 anos, sexo masculino, Sudeste, sem internação prévia, sem sacubitril/valsartana, sem doença isquêmica registrada."
+      title="Idade avançada e internação prévia estão associadas à maior interrupção"
+      sub={
+        <>
+          <Termo explica="Hazard ratio: quantas vezes maior é o risco instantâneo do evento em relação à categoria de referência, ajustado pelas demais covariáveis do modelo.">Hazard ratio</Termo>{' '}
+          de interromper (Cox,{' '}
+          <Termo explica="Intervalo de confiança de 95%: faixa de valores compatíveis com os dados. Quando cruza o 1, a diferença não é distinguível do acaso.">IC 95%</Termo>
+          , escala logarítmica). À direita de 1 = interrompe mais que a referência. Referência: 18–59 anos, sexo masculino, Sudeste,
+          sem internação prévia, sem sacubitril/valsartana, sem doença isquêmica registrada.
+        </>
+      }
       controls={
         <>
           <Seg value={modelo} onChange={setModelo} label="Modelo" options={[{ value: 'cox_principal', label: 'Modelo principal (6 variáveis)' }, { value: 'cox_todas', label: 'Todas as covariáveis' }]} />
